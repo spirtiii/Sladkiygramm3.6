@@ -4,19 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
     <meta name="theme-color" content="#1a1530" id="meta-theme-color">
-    <title>Sladkiygramm 3.7.1 🍬</title>
-    <meta name="description" content="Sladkiygramm messenger with chats, groups, channels and calls.">
+    <title>Sladkiygramm — сладкий мессенджер: чаты, группы, звонки 🍬</title>
+    <meta name="description" content="Sladkiygramm — бесплатный быстрый веб-мессенджер без установки: личные чаты, группы и каналы, видеозвонки и групповые звонки, голосовые и видеосообщения, истории, стикеры, опросы и Material You. Работает в браузере на телефоне и компьютере.">
+    <meta name="keywords" content="Sladkiygramm, сладкий мессенджер, мессенджер, веб-мессенджер, чат онлайн, видеозвонки, групповой чат, messenger, web chat">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://spirtiii.github.io/Sladkiygramm3.6/">
+    <meta name="application-name" content="Sladkiygramm">
+    <meta name="apple-mobile-web-app-title" content="Sladkiygramm">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sladkiygramm">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:url" content="https://spirtiii.github.io/Sladkiygramm3.6/">
+    <meta property="og:title" content="Sladkiygramm — сладкий мессенджер 🍬">
+    <meta property="og:description" content="Чаты, группы, видеозвонки, истории, стикеры и опросы прямо в браузере. Без установки.">
+    <meta property="og:image" content="https://spirtiii.github.io/Sladkiygramm3.6/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sladkiygramm — сладкий мессенджер 🍬">
+    <meta name="twitter:description" content="Чаты, группы, видеозвонки, истории, стикеры и опросы прямо в браузере.">
+    <meta name="twitter:image" content="https://spirtiii.github.io/Sladkiygramm3.6/og-image.jpg">
+    <link rel="apple-touch-icon" href="icon-512.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sladkiygramm","alternateName":["Сладкийграмм","Sladkiy gramm"],"url":"https://spirtiii.github.io/Sladkiygramm3.6/","applicationCategory":"CommunicationApplication","operatingSystem":"Any (web browser)","inLanguage":["ru","en","de"],"image":"https://spirtiii.github.io/Sladkiygramm3.6/og-image.jpg","description":"Бесплатный веб-мессенджер: личные чаты, группы и каналы, видеозвонки и групповые звонки, голосовые сообщения, истории, стикеры и опросы.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Личные чаты и группы","Каналы","Видеозвонки и групповые звонки","Голосовые и видеосообщения","Истории на 24 часа","Стикеры и опросы","Отложенные и исчезающие сообщения","Material You"]}</script>
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://unpkg.com">
     <meta name="google-site-verification" content="googleec76ca18477776ff">
     <link rel="icon" type="image/svg+xml" href="candy.svg">
     <link rel="manifest" href="manifest.webmanifest">
     <!-- ICONS & FONTS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet">
 
     <!-- FIREBASE & PEERJS -->
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-    <script src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"></script>
+    <script defer src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"></script>
 
     <style>
         :root { --font: 'Montserrat', sans-serif; --radius: 24px; --ease-emph: cubic-bezier(0.2, 0, 0, 1); --ease-decel: cubic-bezier(0.05, 0.7, 0.1, 1); --ease-accel: cubic-bezier(0.3, 0, 0.8, 0.15); --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1); --input-stack-h: 90px; }
@@ -721,6 +748,7 @@
         body.style-material .video-note-switch { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
         body.style-material .ripple { opacity: .14; }
     </style>
+    <link rel="stylesheet" href="features.css?v=3.8">
 </head>
 <body class="theme-space" onclick="hideAllMenus()">
 
@@ -738,14 +766,26 @@
             <!-- HEADER -->
             <div style="margin-bottom: 30px;">
                 <h1 style="font-size: 32px; font-weight: 800; margin: 0; letter-spacing: -1px;">Sladkiygramm</h1>
-                <div style="font-size: 14px; opacity: 0.6; font-weight: 500; margin-top: -5px;">3.7.1</div>
+                <div style="font-size: 14px; opacity: 0.6; font-weight: 500; margin-top: -5px;">3.8</div>
             </div>
             <p style="color: var(--text-sec); margin-bottom: 30px;" data-key="slogan">Your that very sweet messenger!</p>
             <input type="text" id="nick-input" placeholder="Nickname (English only)">
             <input type="text" id="bot-field" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
             <button class="btn" onclick="checkAuthFlow()" data-key="login_btn">Fly 🚀</button>
+            <section class="seo-about" aria-label="О мессенджере">
+                <h2>Sladkiygramm — сладкий мессенджер в браузере</h2>
+                <ul>
+                    <li>Личные чаты, группы и каналы со ссылками-приглашениями</li>
+                    <li>Видеозвонки и групповые звонки до 8 человек</li>
+                    <li>Голосовые, видеокружки, фото, файлы и стикеры</li>
+                    <li>Истории на 24 часа, опросы, пересылка, перевод</li>
+                    <li>Отложенные, исчезающие сообщения и напоминания</li>
+                    <li>Material You, плавные анимации, работает без установки</li>
+                </ul>
+            </section>
         </div>
     </div>
+    <noscript><div style="padding:20px;font-family:sans-serif"><h1>Sladkiygramm</h1><p>Бесплатный веб-мессенджер: чаты, группы, каналы, видеозвонки, истории, стикеры и опросы. Для работы включите JavaScript.</p></div></noscript>
 
     <!-- LOGIN CODE MODAL -->
     <div id="login-code-modal" class="modal" style="z-index: 101;">
@@ -787,6 +827,8 @@
             </div>
         </div>
         <div id="weather-details" class="weather-details-panel"><div class="weather-line"></div><div class="weather-content"><div id="weather-summary">...</div><div id="weather-tomorrow" style="opacity:.8;margin:6px 0 8px;"></div><div id="weather-hourly" class="weather-hourly"></div></div></div>
+        <div id="stories-bar" class="stories-bar"></div>
+        <div id="folder-tabs" class="folder-tabs" role="tablist"></div>
         <div class="chat-list" id="chats-container"></div>
         <div class="archive-tab glass-panel" onclick="openArchiveScreen()">
             <span><i class="fas fa-box-archive"></i> <span data-key="archive">Archive</span></span>
@@ -958,8 +1000,9 @@
             <div id="chat-access-banner" class="chat-access-banner"></div>
             <div class="chat-input-bar glass-panel">
                 <input type="file" id="media-input" hidden accept="image/*,video/*,.pdf,.doc,.docx,.txt,.zip,.rar,.7z,.apk" multiple onchange="handleMediaPick(this)">
-                <div class="attach-btn" onclick="document.getElementById('media-input').click()"><i class="fas fa-plus"></i></div>
+                <div class="attach-btn" onclick="SG.openAttachSheet()"><i class="fas fa-plus"></i></div>
                 <input type="text" id="msg-input" style="margin: 0; background: rgba(255,255,255,0.08); border: none;" placeholder="Message..." autocomplete="off">
+                <div class="sticker-btn" id="sticker-btn" onclick="SG.toggleStickerPanel(event)"><i class="far fa-face-smile"></i></div>
                 <div id="voice-recording" class="voice-recording" onclick="cancelVoiceRecording(event)"><span class="voice-dot"></span><span id="voice-recording-time">00:00.000</span></div>
                 <div class="video-note-btn" id="video-note-btn" title="Video note"><i class="fas fa-circle-play"></i></div>
                 <div class="send-btn" id="send-btn" onclick="handleSendAction()"><i class="fas fa-paper-plane"></i></div>
@@ -1140,6 +1183,8 @@
         <div class="ctx-item" onclick="triggerReply()"><i class="fas fa-reply"></i> <span data-key="reply">Reply</span></div>
         <div class="ctx-item" id="msg-copy-action" onclick="copySelectedMessage()"><i class="fas fa-copy"></i> <span data-key="copy">Copy</span></div>
         <div class="ctx-item" id="msg-edit-action" onclick="startEditSelectedMessage()"><i class="fas fa-pen"></i> <span data-key="edit">Edit</span></div>
+        <div class="ctx-item" id="msg-forward-action" onclick="SG.openForward()"><i class="fas fa-share"></i> <span data-key="forward">Forward</span></div>
+        <div class="ctx-item" id="msg-translate-action" onclick="SG.translateSelected()"><i class="fas fa-language"></i> <span data-key="translate">Translate</span></div>
         <div class="ctx-item" onclick="triggerPinMsg()"><i class="fas fa-thumbtack"></i> <span data-key="pin_msg">Pin</span></div>
         <div class="ctx-item ctx-delete" onclick="showDeleteMsgOptions()"><i class="fas fa-trash"></i> <span data-key="delete">Delete</span></div>
     </div>
@@ -1250,7 +1295,7 @@
     <div id="whats-new-modal" class="modal">
         <div class="modal-content glass-panel" style="max-width:420px;">
             <span class="close-modal" onclick="closeModal('whats-new-modal', true)">&times;</span>
-            <div class="version-chip">3.7.1</div>
+            <div class="version-chip">3.8</div>
             <h3 data-key="whats_new">What's new</h3>
             <div class="whats-new-list" id="whats-new-list"></div>
             <button class="btn" onclick="closeModal('whats-new-modal', true)" data-key="cool">Cool!</button>
@@ -1324,7 +1369,7 @@
                 no_avatar: "Set an avatar first", block: "Block", unblock: "Unblock", to_archive: "Archive", from_archive: "Unarchive", user_blocked: "User blocked", user_unblocked: "User unblocked",
                 unblock_first: "Unblock the user first", call_rejected: "Call declined", report_already: "You have already reported this user", report_sent: "Report sent", block_error: "Could not change block status",
                 select_members_alert: "Select members", profile_saved: "Profile saved", open_profile: "Open profile", wallpaper_updated: "Wallpaper updated", calling: "Calling...", incoming_call: "Incoming call...", connecting: "Connecting...", connected: "Connected",
-                wn: [["fa-bug","3.7.1: bug fixes","Calls: busy signal, no endless ringing, audio-only calls without a camera. Typing indicator no longer gets stuck. Group invite links, leaving groups, sound in gallery videos, video notes survive camera switch, chats load less data."],["fa-palette","Real Material You","Dynamic color: the whole interface is generated from one seed color, even from your avatar. New navigation bar, FAB, dialogs, snackbars and ripples."],["fa-wand-magic-sparkles","Smooth animations","Chats slide in and follow your finger on swipe back, chats glide when reordered, dialogs and menus animate in and out."],["fa-pen","Edit & copy","Edit your messages and copy text from the long-press menu. Enter sends a message."],["fa-calendar-day","Dates in chat","Day separators, grouped message bubbles, big emoji and clickable links."],["fa-bell","Notifications","In-app banners for new messages in other chats, unread counter on the tab and app icon."],["fa-bolt","Faster & safer","Fewer database subscriptions, lighter rendering, XSS protection, video notes button is back, offline app shell."]]
+                wn: [["fa-layer-group","3.8: folders & stories","Chat folders with swipe between them, 24-hour stories with replies and views."],["fa-face-smile","Stickers, polls, forwarding","Animated sticker pack, emoji panel, polls with live results, forwarding to several chats, one-tap translation."],["fa-wave-square","Voice messages","Waveform player, 1.5x/2x speed, mini player and auto-play of the next voice message."],["fa-clock","Schedule & disappear","Scheduled messages, reminders in Saved, disappearing messages per chat."],["fa-users","Group calls","Voice and video calls for up to 8 people right in a group."],["fa-bug","3.7.1: bug fixes","Calls: busy signal, no endless ringing, audio-only calls without a camera. Typing indicator no longer gets stuck. Group invite links, leaving groups, sound in gallery videos, video notes survive camera switch, chats load less data."],["fa-palette","Real Material You","Dynamic color: the whole interface is generated from one seed color, even from your avatar. New navigation bar, FAB, dialogs, snackbars and ripples."],["fa-wand-magic-sparkles","Smooth animations","Chats slide in and follow your finger on swipe back, chats glide when reordered, dialogs and menus animate in and out."],["fa-pen","Edit & copy","Edit your messages and copy text from the long-press menu. Enter sends a message."],["fa-calendar-day","Dates in chat","Day separators, grouped message bubbles, big emoji and clickable links."],["fa-bell","Notifications","In-app banners for new messages in other chats, unread counter on the tab and app icon."],["fa-bolt","Faster & safer","Fewer database subscriptions, lighter rendering, XSS protection, video notes button is back, offline app shell."]]
             },
             ru: {
                 slogan: "Твой тот самый сладкий мессенджер!", login_btn: "Полететь 🚀", chats: "Чаты", settings: "Настройки", profile: "Профиль", theme: "Тема", logout: "Выйти", save: "Сохранить", report: "Пожаловаться",
@@ -1369,7 +1414,7 @@
                 no_avatar: "Сначала поставьте аватарку", block: "Заблокировать", unblock: "Разблокировать", to_archive: "В архив", from_archive: "Из архива", user_blocked: "Пользователь заблокирован", user_unblocked: "Пользователь разблокирован",
                 unblock_first: "Сначала разблокируйте пользователя", call_rejected: "Звонок отклонён", report_already: "Вы уже отправили жалобу", report_sent: "Жалоба отправлена", block_error: "Ошибка блокировки, попробуйте снова",
                 select_members_alert: "Выберите участников", profile_saved: "Профиль сохранён", open_profile: "Открыть профиль", wallpaper_updated: "Обои обновлены", calling: "Звоним...", incoming_call: "Входящий звонок...", connecting: "Соединение...", connected: "Соединено",
-                wn: [["fa-bug","3.7.1: исправления","Звонки: сигнал «занято», нет бесконечного гудка, звонок без камеры. «Печатает…» больше не зависает. Ссылки-приглашения в группы, выход из группы, звук в видео из галереи, кружки не ломаются при смене камеры, чаты грузят меньше данных."],["fa-palette","Настоящий Material You","Динамический цвет: весь интерфейс строится из одного цвета, даже с вашей аватарки. Новая навигация, FAB, диалоги, снекбары и волны при нажатии."],["fa-wand-magic-sparkles","Плавные анимации","Чат выезжает и тянется за пальцем при свайпе назад, чаты плавно переезжают при сортировке, диалоги и меню красиво появляются и исчезают."],["fa-pen","Редактирование и копирование","Изменяйте свои сообщения и копируйте текст из меню по долгому нажатию. Enter отправляет сообщение."],["fa-calendar-day","Даты в чате","Разделители по дням, сгруппированные пузыри, большие эмодзи и кликабельные ссылки."],["fa-bell","Уведомления","Баннеры о новых сообщениях в других чатах, счётчик непрочитанных на вкладке и иконке."],["fa-bolt","Быстрее и безопаснее","Меньше подписок к базе, лёгкая отрисовка, защита от XSS, вернулась кнопка видео-кружков, работа оболочки офлайн."]]
+                wn: [["fa-layer-group","3.8: папки и истории","Папки чатов со свайпом между ними, истории на 24 часа с ответами и просмотрами."],["fa-face-smile","Стикеры, опросы, пересылка","Анимированные стикеры, панель эмодзи, опросы с живыми результатами, пересылка в несколько чатов, перевод в одно касание."],["fa-wave-square","Голосовые","Плеер с волной, скорость 1.5x/2x, мини-плеер и автопроигрывание следующего голосового."],["fa-clock","Отложенные и исчезающие","Отложенные сообщения, напоминания в Избранном, исчезающие сообщения в любом чате."],["fa-users","Групповые звонки","Голосовые и видеозвонки до 8 человек прямо в группе."],["fa-bug","3.7.1: исправления","Звонки: сигнал «занято», нет бесконечного гудка, звонок без камеры. «Печатает…» больше не зависает. Ссылки-приглашения в группы, выход из группы, звук в видео из галереи, кружки не ломаются при смене камеры, чаты грузят меньше данных."],["fa-palette","Настоящий Material You","Динамический цвет: весь интерфейс строится из одного цвета, даже с вашей аватарки. Новая навигация, FAB, диалоги, снекбары и волны при нажатии."],["fa-wand-magic-sparkles","Плавные анимации","Чат выезжает и тянется за пальцем при свайпе назад, чаты плавно переезжают при сортировке, диалоги и меню красиво появляются и исчезают."],["fa-pen","Редактирование и копирование","Изменяйте свои сообщения и копируйте текст из меню по долгому нажатию. Enter отправляет сообщение."],["fa-calendar-day","Даты в чате","Разделители по дням, сгруппированные пузыри, большие эмодзи и кликабельные ссылки."],["fa-bell","Уведомления","Баннеры о новых сообщениях в других чатах, счётчик непрочитанных на вкладке и иконке."],["fa-bolt","Быстрее и безопаснее","Меньше подписок к базе, лёгкая отрисовка, защита от XSS, вернулась кнопка видео-кружков, работа оболочки офлайн."]]
             },
             de: {
                 slogan: "Dein super-süßer Messenger!", login_btn: "Los 🚀", chats: "Chats", settings: "Einstellungen", profile: "Profil", theme: "Thema", logout: "Abmelden", save: "Profil speichern", report: "Melden",
@@ -1405,7 +1450,7 @@
                 no_avatar: "Lege zuerst einen Avatar fest", block: "Blockieren", unblock: "Entblocken", to_archive: "Archivieren", from_archive: "Aus Archiv", user_blocked: "Nutzer blockiert", user_unblocked: "Nutzer entblockt",
                 unblock_first: "Entblocke den Nutzer zuerst", call_rejected: "Anruf abgelehnt", report_already: "Du hast diesen Nutzer bereits gemeldet", report_sent: "Meldung gesendet", block_error: "Blockieren fehlgeschlagen",
                 select_members_alert: "Mitglieder auswählen", profile_saved: "Profil gespeichert", open_profile: "Profil öffnen", wallpaper_updated: "Hintergrund aktualisiert", calling: "Anruf...", incoming_call: "Eingehender Anruf...", connecting: "Verbinde...", connected: "Verbunden",
-                wn: [["fa-bug","3.7.1: Fehlerbehebungen","Anrufe: Besetztzeichen, kein endloses Klingeln, Anrufe ohne Kamera. Tipp-Anzeige hängt nicht mehr. Gruppen-Einladungslinks, Gruppe verlassen, Ton in Galerie-Videos, Videonotizen beim Kamerawechsel, Chats laden weniger Daten."],["fa-palette","Echtes Material You","Dynamische Farbe: die ganze Oberfläche entsteht aus einer Grundfarbe, sogar aus deinem Avatar. Neue Navigationsleiste, FAB, Dialoge, Snackbars und Ripples."],["fa-wand-magic-sparkles","Flüssige Animationen","Chats gleiten herein und folgen beim Zurückwischen dem Finger, Chats gleiten beim Umsortieren, Dialoge und Menüs sind animiert."],["fa-pen","Bearbeiten & Kopieren","Bearbeite eigene Nachrichten und kopiere Text per Langdruck. Enter sendet."],["fa-calendar-day","Daten im Chat","Tagestrenner, gruppierte Blasen, große Emojis und klickbare Links."],["fa-bell","Benachrichtigungen","Banner für neue Nachrichten in anderen Chats, Ungelesen-Zähler im Tab und App-Icon."],["fa-bolt","Schneller & sicherer","Weniger Datenbank-Abos, leichteres Rendering, XSS-Schutz, Videonotiz-Taste ist zurück, Offline-App-Hülle."]]
+                wn: [["fa-layer-group","3.8: Ordner & Storys","Chat-Ordner mit Wischen, 24-Stunden-Storys mit Antworten und Aufrufen."],["fa-face-smile","Sticker, Umfragen, Weiterleiten","Animierte Sticker, Emoji-Panel, Umfragen mit Live-Ergebnissen, Weiterleiten, Übersetzen."],["fa-wave-square","Sprachnachrichten","Wellenform-Player, 1.5x/2x, Mini-Player und Autoplay der nächsten Nachricht."],["fa-clock","Planen & Selbstlöschen","Geplante Nachrichten, Erinnerungen, selbstlöschende Nachrichten."],["fa-users","Gruppenanrufe","Sprach- und Videoanrufe mit bis zu 8 Personen in Gruppen."],["fa-bug","3.7.1: Fehlerbehebungen","Anrufe: Besetztzeichen, kein endloses Klingeln, Anrufe ohne Kamera. Tipp-Anzeige hängt nicht mehr. Gruppen-Einladungslinks, Gruppe verlassen, Ton in Galerie-Videos, Videonotizen beim Kamerawechsel, Chats laden weniger Daten."],["fa-palette","Echtes Material You","Dynamische Farbe: die ganze Oberfläche entsteht aus einer Grundfarbe, sogar aus deinem Avatar. Neue Navigationsleiste, FAB, Dialoge, Snackbars und Ripples."],["fa-wand-magic-sparkles","Flüssige Animationen","Chats gleiten herein und folgen beim Zurückwischen dem Finger, Chats gleiten beim Umsortieren, Dialoge und Menüs sind animiert."],["fa-pen","Bearbeiten & Kopieren","Bearbeite eigene Nachrichten und kopiere Text per Langdruck. Enter sendet."],["fa-calendar-day","Daten im Chat","Tagestrenner, gruppierte Blasen, große Emojis und klickbare Links."],["fa-bell","Benachrichtigungen","Banner für neue Nachrichten in anderen Chats, Ungelesen-Zähler im Tab und App-Icon."],["fa-bolt","Schneller & sicherer","Weniger Datenbank-Abos, leichteres Rendering, XSS-Schutz, Videonotiz-Taste ist zurück, Offline-App-Hülle."]]
             }
         };
 
@@ -1477,7 +1522,7 @@
             80: { icon: '🌦️', ru: 'Ливневый дождь', en: 'Rain showers', de: 'Regenschauer' }, 81: { icon: '🌧️', ru: 'Ливни', en: 'Rain showers', de: 'Regenschauer' }, 82: { icon: '⛈️', ru: 'Сильные ливни', en: 'Violent showers', de: 'Heftige Schauer' }, 85: { icon: '🌨️', ru: 'Снегопад', en: 'Snow showers', de: 'Schneeschauer' }, 86: { icon: '🌨️', ru: 'Снегопад', en: 'Snow showers', de: 'Schneeschauer' },
             95: { icon: '⛈️', ru: 'Гроза', en: 'Thunderstorm', de: 'Gewitter' }, 96: { icon: '⛈️', ru: 'Гроза с градом', en: 'Thunderstorm, hail', de: 'Gewitter, Hagel' }, 99: { icon: '⛈️', ru: 'Гроза с градом', en: 'Thunderstorm, hail', de: 'Gewitter, Hagel' }
         };
-        const APP_VERSION = '3.7.1';
+        const APP_VERSION = '3.8';
         const MAX_ATTACH_BYTES = 5 * 1024 * 1024;
         let serverTimeOffset = 0;
         let callRingTimer = null;
@@ -2071,9 +2116,11 @@
             const count = Object.values(chatMetaMap).filter(chat => chat.archived).length;
             const label = document.getElementById('archive-count-label');
             if(label) label.innerText = `${count} ${pluralWord(count, 'chats_count')}`;
+            document.querySelector('.archive-tab')?.classList.toggle('archive-empty', count === 0);
         }
 
         function closeChatRoomUI(resetHistoryState = false, instant = false) {
+            window.SG?.onChatClosed();
             if(currentChatId && myId) {
                 clearTimeout(typingTimeout);
                 stopTypingSignal();
@@ -2678,7 +2725,8 @@
                     if(record.cancelled || duration < 400 || !chunks.length) return;
                     const blob = new Blob(chunks, {type: rec.mimeType || 'audio/webm'});
                     const reader = new FileReader();
-                    reader.onload = ev => sendPayload({ type:'voice', voiceData: ev.target.result, voiceDuration: duration, text:'' }, targetChat);
+                    const wavePromise = window.SG ? SG.computeWave(blob) : Promise.resolve(null);
+                    reader.onload = ev => wavePromise.then(wave => sendPayload({ type:'voice', voiceData: ev.target.result, voiceDuration: duration, text:'', wave }, targetChat));
                     reader.readAsDataURL(blob);
                 };
                 voiceRecordStart = Date.now();
@@ -3083,6 +3131,7 @@
         function appendMessageToDOM(msgContainer, msgEl, beforeNode = null, shouldScroll = false) {
             if(beforeNode && beforeNode.parentNode === msgContainer) msgContainer.insertBefore(msgEl, beforeNode);
             else msgContainer.appendChild(msgEl);
+            window.SG?.onAppended(msgEl, shouldScroll);
             if(shouldScroll) {
                 msgContainer.scrollTop = msgContainer.scrollHeight;
                 lastNearBottom = true;
@@ -3127,7 +3176,7 @@
                 snap.forEach(child => {
                     if(child.key === oldestLoadedKey) return;
                     const msg = child.val();
-                    if(msg?.deletedFor && msg.deletedFor[myId]) return;
+                    if(!msg?.from || (msg.deletedFor && msg.deletedFor[myId])) return;
                     list.push({ key: child.key, msg });
                 });
                 if(!list.length) {
@@ -3260,6 +3309,7 @@
             });
             peer = new Peer(myId);
             peer.on('call', call => {
+                if(call.metadata?.groupCall && window.SG) { SG.onGroupMediaCall(call); return; }
                 // Already talking to someone else: drop the extra media call
                 if(callActive && activeCall && activeCall.peer !== call.peer) { try { call.close(); } catch(e) {} return; }
                 activeCall = call;
@@ -3290,6 +3340,7 @@
             updateHeaderNick();
             initWeather();
             switchTab('chats', true);
+            window.SG?.init();
             const openParam = new URLSearchParams(location.search).get('chat');
             if(openParam) {
                 history.replaceState(history.state, '', location.pathname);
@@ -3621,13 +3672,14 @@
             } else {
                 el.querySelector('.last-msg').innerHTML = buildChatPreviewHtml(c);
             }
+            window.SG?.onChatItemUpdated(el, c);
         }
 
         function ensureChatProfileSub(id) {
             if(chatProfileSubs[id] || isFavoritesChat(id)) return;
             const isGroup = id.startsWith('group_');
             const base = isGroup ? `groups/${id}` : `users/${id}`;
-            const fields = isGroup ? ['name', 'avatar'] : ['nick', 'avatar', 'online', 'lastSeen'];
+            const fields = isGroup ? ['name', 'avatar', 'isChannel'] : ['nick', 'avatar', 'online', 'lastSeen'];
             chatProfileSubs[id] = fields.map(field => {
                 const ref = db.ref(`${base}/${field}`);
                 const handler = snap => onChatProfileField(id, field, snap.val(), isGroup);
@@ -3647,6 +3699,7 @@
                 return;
             }
             if(field === 'lastSeen') return;
+            if(field === 'isChannel') { window.SG?.onChatKindChanged(id); return; }
             renderChatProfile(id);
         }
 
@@ -3997,6 +4050,7 @@
             document.getElementById('in-app-notice')?.classList.remove('show');
 
             currentChatId = id;
+            window.SG?.onChatOpened(id);
             editingMsg = null;
             replyingTo = null;
             resetReplyBar();
@@ -4220,7 +4274,8 @@
             const onAdded = s => {
                 if(activeMessagesCid !== cid) return;
                 const msg = s.val();
-                if(!msg || (msg.deletedFor && msg.deletedFor[myId])) return;
+                if(!msg || !msg.from || (msg.deletedFor && msg.deletedFor[myId])) return;
+                if(window.SG && SG.isExpired(msg, s.key)) return;
                 const existingIdx = chatMessageBuffer.findIndex(m => m.key === s.key);
                 const wasNearBottom = isNearBottom(area) || msg.from === myId;
                 if(existingIdx !== -1) {
@@ -4258,7 +4313,7 @@
                 if(activeMessagesCid !== cid) return;
                 const val = s.val();
                 if(!val) return;
-                if(val.deletedFor && val.deletedFor[myId]) {
+                if(!val.from || (val.deletedFor && val.deletedFor[myId])) {
                     removeMessageFromBuffer(s.key);
                     removeMessageElement(s.key);
                     return;
@@ -4288,7 +4343,8 @@
                 snap.forEach(child => {
                     lastKey = child.key;
                     const msg = child.val();
-                    if(msg?.deletedFor && msg.deletedFor[myId]) return;
+                    if(!msg?.from || (msg.deletedFor && msg.deletedFor[myId])) return;
+                    if(window.SG && SG.isExpired(msg, child.key)) return;
                     chatMessageBuffer.push({ key: child.key, msg });
                 });
                 loadedRangeStart = 0;
@@ -4451,7 +4507,9 @@
         }
 
         function renderMsg(key, msg, isGroup, forceUpdate=false, shouldScroll=false, renderTarget=null) {
-            if(!msg || msg.type === 'call_invite') return;
+            // `from` is missing on stubs left by a status write racing a delete
+            if(!msg || !msg.from || msg.type === 'call_invite') return;
+            if(window.SG && SG.isExpired(msg, key)) return;
             const area = document.getElementById('messages-area');
             const existing = document.getElementById(`msg-${key}`);
             if(existing && !forceUpdate) return;
@@ -4489,8 +4547,12 @@
 
                 let content = '';
                 const shownText = decryptMessageText(msg.text || '');
+                if(msg.forwardedFrom && window.SG) content += SG.forwardHeader(msg);
                 if(msg.replyTo) content += `<div class="msg-reply-content" data-jump="${escapeHtml(msg.replyTo.id || '')}"><div class="msg-reply-name">${escapeHtml(msg.replyTo.nick)}</div><div class="msg-reply-text">${escapeHtml(decryptMessageText(msg.replyTo.text || '')) || '📎'}</div></div>`;
-                if(msg.type === 'gift') {
+                const extHtml = window.SG ? SG.renderBody(key, msg, isOwn, div) : null;
+                if(extHtml !== null) {
+                    content += extHtml;
+                } else if(msg.type === 'gift') {
                     const label = langData[currentLang]['gift_' + msg.giftType] || msg.giftLabel;
                     content += `<div class="msg-gift"><div class="gift-msg-title">${escapeHtml(label)}</div><div class="gift-msg-icon">${escapeHtml(msg.giftIcon)}</div></div>`;
                 } else if(msg.type === 'media') {
@@ -4536,7 +4598,8 @@
                 const senderData = knownUsers[msg.from] || {};
                 const senderName = msg.fromNick || senderData.nick || msg.from;
                 const authorMeta = isGroupIncoming ? `<span class="msg-author-chip"><span class="msg-author-mini-avatar" style="${bgImageStyle(senderData.avatar)}">${senderData.avatar ? '' : escapeHtml(initialOf(senderName))}</span>${escapeHtml(senderName)}</span>` : '';
-                const editedHtml = msg.edited ? `<span class="msg-edited">${escapeHtml(t('edited'))}</span>` : '';
+                const editedHtml = (msg.expiresAt ? '<i class="fas fa-stopwatch msg-ttl-icon"></i>' : '') + (msg.edited ? `<span class="msg-edited">${escapeHtml(t('edited'))}</span>` : '');
+                if(window.SG) content += SG.afterBody(key, msg);
                 div.innerHTML = `${content}${reactionHtml}<div class="msg-meta-row">${authorMeta}<span class="msg-time">${editedHtml}${timeStr} <i class="fas fa-thumbtack msg-pin-icon ${isPinned ? 'active' : ''}"></i> ${checkHtml}</span></div>`;
             }
 
@@ -4597,7 +4660,9 @@
                 document.getElementById('msg-copy-action').style.display = text && msg.type !== 'gift' ? 'flex' : 'none';
                 document.getElementById('msg-edit-action').style.display = (msg.from === myId && msg.type === 'text' && canInteractWithCurrentChat()) ? 'flex' : 'none';
                 navigator.vibrate?.(12);
+                window.SG?.onMenuPrepare(key);
                 positionContextMenu(menu, x, y);
+                window.SG?.onMenuOpen(key, div);
             };
             const likeAt = (x, y) => {
                 const current = chatMessageBuffer.find(m => m.key === key)?.msg || msg;
@@ -4810,6 +4875,8 @@
         }
 
         function buildLastMsgText(data) {
+            const ext = window.SG ? SG.lastMsgText(data) : '';
+            if(ext) return ext;
             if(data.type === 'gift') return t('gift_msg');
             if(data.type === 'call_log') return data.callKind === 'missed' ? (langData[currentLang].missed_call || 'Missed call') : t('call_msg');
             if(data.type === 'media') return data.text ? `📎 ${data.text}` : t('media_msg');
@@ -4837,6 +4904,7 @@
             if(data.type === 'media') payload.media = data.media || [];
             if(data.type === 'voice') { payload.voiceData = data.voiceData; payload.voiceDuration = data.voiceDuration || 0; }
             if(data.type === 'call_log' && data.callKind) payload.callKind = data.callKind;
+            if(window.SG) SG.decoratePayload(payload, data, targetId);
             if(replyingTo && isCurrent) {
                 payload.replyTo = { id: replyingTo.id || '', text: encryptMessageText(String(replyingTo.text || '').slice(0, 200)), nick: replyingTo.nick || '' };
                 replyingTo = null;
@@ -5385,7 +5453,7 @@
             e?.stopPropagation?.();
             if(!currentChatId) return;
             if(currentChatId.startsWith('group_')) {
-                startGroupCall();
+                if(window.SG) SG.joinGroupCall(currentChatId); else startGroupCall();
                 return;
             }
             if(isFavoritesChat(currentChatId)) return;
@@ -5728,6 +5796,7 @@
             const msgMenu = document.getElementById('msg-menu');
             if(chatMenu.style.display !== 'none') { chatMenu.style.display = 'none'; chatMenu.classList.remove('show-anim'); }
             if(msgMenu.style.display !== 'none') { msgMenu.style.display = 'none'; msgMenu.classList.remove('show-anim'); }
+            window.SG?.onMenuClose();
             document.getElementById('fab-menu').classList.remove('active');
             document.getElementById('fab-main').classList.remove('rotate');
         }
@@ -5905,6 +5974,7 @@
         window.addEventListener('popstate', function() {
             if(suppressNextPop) { suppressNextPop = false; return; }
             hideAllMenus();
+            if(window.SG?.onBack()) return;
             if(closeAllModals()) return;
             if(editingMsg || replyingTo) { cancelReplyOrEdit(); history.pushState({view: 'chat'}, '', ''); return; }
 
@@ -5939,5 +6009,6 @@
             }
         });
     </script>
+    <script src="features.js?v=3.8"></script>
 </body>
 </html>

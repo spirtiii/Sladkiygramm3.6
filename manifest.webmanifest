@@ -1,16 +1,20 @@
 {
-  "name": "Sladkiygramm 3.7.1",
-  "short_name": "Sladkiy",
+  "name": "Sladkiygramm — сладкий мессенджер",
+  "short_name": "Sladkiygramm",
+  "description": "Чаты, группы, каналы, видеозвонки, истории, стикеры и опросы прямо в браузере.",
+  "lang": "ru",
+  "id": "./",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0f0c29",
   "theme_color": "#d946ef",
+  "categories": ["social", "communication"],
   "icons": [
-    {
-      "src": "candy.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "candy.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
