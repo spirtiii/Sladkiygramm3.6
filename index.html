@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
     <meta name="theme-color" content="#1a1530" id="meta-theme-color">
-    <title>Sladkiygramm 3.7 🍬</title>
+    <title>Sladkiygramm 3.7.1 🍬</title>
     <meta name="description" content="Sladkiygramm messenger with chats, groups, channels and calls.">
     <meta name="google-site-verification" content="googleec76ca18477776ff">
     <link rel="icon" type="image/svg+xml" href="candy.svg">
@@ -367,7 +367,8 @@
         .search-filter-card.active { border-color: rgba(76,255,143,0.8); box-shadow: 0 0 0 2px rgba(0,200,83,0.25), 0 12px 26px rgba(0,0,0,0.22); }
         .search-filter-card.active .selection-box { background:#00c853; border-color:#00c853; box-shadow: 0 0 0 4px rgba(0,200,83,0.22); }
         .search-filter-card.active .selection-box i { opacity:1; transform: scale(1); }
-        .member-actions { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+        .member-actions { display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex:0 0 auto; margin-left:8px; }
+        .user-check-item .member-main { flex:1 1 0; }
         .member-action-btn { border:none; border-radius:10px; padding:6px 9px; font-size:11px; cursor:pointer; color:#fff; background: rgba(255,255,255,0.18); }
         .member-action-btn.kick { background:#ff4d6d; }
         .member-action-btn.owner { background:#3f8cff; }
@@ -737,7 +738,7 @@
             <!-- HEADER -->
             <div style="margin-bottom: 30px;">
                 <h1 style="font-size: 32px; font-weight: 800; margin: 0; letter-spacing: -1px;">Sladkiygramm</h1>
-                <div style="font-size: 14px; opacity: 0.6; font-weight: 500; margin-top: -5px;">3.7</div>
+                <div style="font-size: 14px; opacity: 0.6; font-weight: 500; margin-top: -5px;">3.7.1</div>
             </div>
             <p style="color: var(--text-sec); margin-bottom: 30px;" data-key="slogan">Your that very sweet messenger!</p>
             <input type="text" id="nick-input" placeholder="Nickname (English only)">
@@ -1071,7 +1072,8 @@
         <input id="group-title-input" placeholder="Название">
         <textarea id="group-desc-input" rows="2" placeholder="Описание"></textarea>
         <button id="group-add-member-btn" class="glass-cta-btn" onclick="openGroupAddMembersModal()" style="display:none;"><i class="fas fa-user-plus"></i> <span data-key="add_user">Добавить пользователя</span></button>
-        <button id="group-wallpaper-btn" class="glass-cta-btn" onclick="document.getElementById('group-wallpaper-input').click()" style="display:none;"><i class="fas fa-image"></i> <span>Chat wallpaper</span></button>
+        <button id="group-invite-btn" class="glass-cta-btn" onclick="copyGroupInvite()" style="display:none;"><i class="fas fa-link"></i> <span data-key="invite_link">Invite link</span></button>
+        <button id="group-wallpaper-btn" class="glass-cta-btn" onclick="document.getElementById('group-wallpaper-input').click()" style="display:none;"><i class="fas fa-image"></i> <span data-key="chat_wallpaper">Chat wallpaper</span></button>
         <input type="file" id="group-wallpaper-input" hidden accept="image/*" onchange="uploadGroupWallpaper(this)">
         <div style="font-size:12px;opacity:.8;margin:6px 0;" id="group-members-count">0 участников</div>
         <div id="group-members-list" style="max-height:180px; overflow:auto; margin:10px 0; border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:6px;"></div>
@@ -1248,7 +1250,7 @@
     <div id="whats-new-modal" class="modal">
         <div class="modal-content glass-panel" style="max-width:420px;">
             <span class="close-modal" onclick="closeModal('whats-new-modal', true)">&times;</span>
-            <div class="version-chip">3.7</div>
+            <div class="version-chip">3.7.1</div>
             <h3 data-key="whats_new">What's new</h3>
             <div class="whats-new-list" id="whats-new-list"></div>
             <button class="btn" onclick="closeModal('whats-new-modal', true)" data-key="cool">Cool!</button>
@@ -1315,14 +1317,14 @@
                 search_in_chat: "Search in chat...", round_clock_theme: "Round-the-clock Theme", round_clock_on: "24/7 auto theme: 04-06 Sunset, 06-20 Light, 20-22 Sunset, 22-04 Dark", round_clock_off: "Automatic theme disabled", tap_reveal: "Tap to reveal", style_title: "Style", dynamic_color: "Dynamic color", dynamic_color_hint: "Material You builds the whole palette from one seed color. Pick a color or take it from your avatar.",
                 whats_new: "What's new", cool: "Cool!", copy: "Copy", edit: "Edit", editing: "Editing", edited: "edited", copied: "Copied",
                 today: "Today", yesterday: "Yesterday", seed_auto: "From theme", seed_avatar: "From avatar", seed_custom: "Custom color",
-                members_count: "members", in_call: "In call", wrong_code: "Wrong code", msg_not_loaded: "Message is not loaded yet, scroll up",
+                members_count: "members", leave_group: "Leave group", chat_wallpaper: "Chat wallpaper", delete_group_all: "Delete group for everyone", left_group: "You left the group", copy_invite: "Copy invite link", link_copied: "Invite link copied", file_too_big: "File is too big (max 5 MB)", video_too_long: "Video must be up to 10 seconds", user_busy: "User is busy", no_answer: "No answer", nick_taken: "This nickname belongs to another user", no_bio: "No bio", private_group: "This group is private, ask for an invite link", camera_switch_failed: "Couldn't switch camera", voice_tap_to_send: "Recording, tap the button to send", in_call: "In call", wrong_code: "Wrong code", msg_not_loaded: "Message is not loaded yet, scroll up",
                 nick_updated: "Nickname updated", media_msg: "📎 Media", voice_msg: "🎤 Voice message", gift_msg: "🎁 Gift", call_msg: "📞 Call",
                 video_note_unavailable: "Video notes are unavailable on this device", recording_cancelled: "Recording cancelled", voice_unavailable: "Voice recording is unavailable",
                 msg_placeholder: "Message...", nick_placeholder: "Nickname (English only)", search_placeholder: "Type letters...", recovery_placeholder: "Friend's nickname", group_name_placeholder: "Group name",
                 no_avatar: "Set an avatar first", block: "Block", unblock: "Unblock", to_archive: "Archive", from_archive: "Unarchive", user_blocked: "User blocked", user_unblocked: "User unblocked",
                 unblock_first: "Unblock the user first", call_rejected: "Call declined", report_already: "You have already reported this user", report_sent: "Report sent", block_error: "Could not change block status",
                 select_members_alert: "Select members", profile_saved: "Profile saved", open_profile: "Open profile", wallpaper_updated: "Wallpaper updated", calling: "Calling...", incoming_call: "Incoming call...", connecting: "Connecting...", connected: "Connected",
-                wn: [["fa-palette","Real Material You","Dynamic color: the whole interface is generated from one seed color, even from your avatar. New navigation bar, FAB, dialogs, snackbars and ripples."],["fa-wand-magic-sparkles","Smooth animations","Chats slide in and follow your finger on swipe back, chats glide when reordered, dialogs and menus animate in and out."],["fa-pen","Edit & copy","Edit your messages and copy text from the long-press menu. Enter sends a message."],["fa-calendar-day","Dates in chat","Day separators, grouped message bubbles, big emoji and clickable links."],["fa-bell","Notifications","In-app banners for new messages in other chats, unread counter on the tab and app icon."],["fa-bolt","Faster & safer","Fewer database subscriptions, lighter rendering, XSS protection, video notes button is back, offline app shell."]]
+                wn: [["fa-bug","3.7.1: bug fixes","Calls: busy signal, no endless ringing, audio-only calls without a camera. Typing indicator no longer gets stuck. Group invite links, leaving groups, sound in gallery videos, video notes survive camera switch, chats load less data."],["fa-palette","Real Material You","Dynamic color: the whole interface is generated from one seed color, even from your avatar. New navigation bar, FAB, dialogs, snackbars and ripples."],["fa-wand-magic-sparkles","Smooth animations","Chats slide in and follow your finger on swipe back, chats glide when reordered, dialogs and menus animate in and out."],["fa-pen","Edit & copy","Edit your messages and copy text from the long-press menu. Enter sends a message."],["fa-calendar-day","Dates in chat","Day separators, grouped message bubbles, big emoji and clickable links."],["fa-bell","Notifications","In-app banners for new messages in other chats, unread counter on the tab and app icon."],["fa-bolt","Faster & safer","Fewer database subscriptions, lighter rendering, XSS protection, video notes button is back, offline app shell."]]
             },
             ru: {
                 slogan: "Твой тот самый сладкий мессенджер!", login_btn: "Полететь 🚀", chats: "Чаты", settings: "Настройки", profile: "Профиль", theme: "Тема", logout: "Выйти", save: "Сохранить", report: "Пожаловаться",
@@ -1360,14 +1362,14 @@
                 search_in_chat: "Поиск в чате...", round_clock_theme: "Круглосуточная тема", round_clock_on: "Автотема 24/7: 04-06 Закат, 06-20 Светлая, 20-22 Закат, 22-04 Тёмная", round_clock_off: "Автотема выключена", tap_reveal: "Нажмите, чтобы показать", style_title: "Стиль", dynamic_color: "Динамический цвет", dynamic_color_hint: "Material You строит всю палитру из одного цвета. Выберите цвет или возьмите его с аватарки.",
                 whats_new: "Что нового", cool: "Круто!", copy: "Копировать", edit: "Изменить", editing: "Редактирование", edited: "изменено", copied: "Скопировано",
                 today: "Сегодня", yesterday: "Вчера", seed_auto: "Из темы", seed_avatar: "С аватарки", seed_custom: "Свой цвет",
-                members_count: "участников", in_call: "В звонке", wrong_code: "Неверный код", msg_not_loaded: "Сообщение ещё не загружено, прокрутите вверх",
+                members_count: "участников", leave_group: "Покинуть группу", chat_wallpaper: "Обои чата", delete_group_all: "Удалить группу у всех", left_group: "Вы покинули группу", copy_invite: "Скопировать ссылку-приглашение", link_copied: "Ссылка-приглашение скопирована", file_too_big: "Файл слишком большой (макс. 5 МБ)", video_too_long: "Видео должно быть не длиннее 10 секунд", user_busy: "Абонент занят", no_answer: "Нет ответа", nick_taken: "Этот ник принадлежит другому пользователю", no_bio: "Нет описания", private_group: "Это закрытая группа — попросите ссылку-приглашение", camera_switch_failed: "Не удалось перевернуть камеру", voice_tap_to_send: "Идёт запись — нажмите кнопку, чтобы отправить", in_call: "В звонке", wrong_code: "Неверный код", msg_not_loaded: "Сообщение ещё не загружено, прокрутите вверх",
                 nick_updated: "Ник обновлён", media_msg: "📎 Медиа", voice_msg: "🎤 Голосовое сообщение", gift_msg: "🎁 Подарок", call_msg: "📞 Звонок",
                 video_note_unavailable: "Видео-кружки недоступны на этом устройстве", recording_cancelled: "Запись отменена", voice_unavailable: "Запись голоса недоступна",
                 msg_placeholder: "Сообщение...", nick_placeholder: "Ваш ник (англ.)", search_placeholder: "Введите буквы...", recovery_placeholder: "Ник друга", group_name_placeholder: "Название группы",
                 no_avatar: "Сначала поставьте аватарку", block: "Заблокировать", unblock: "Разблокировать", to_archive: "В архив", from_archive: "Из архива", user_blocked: "Пользователь заблокирован", user_unblocked: "Пользователь разблокирован",
                 unblock_first: "Сначала разблокируйте пользователя", call_rejected: "Звонок отклонён", report_already: "Вы уже отправили жалобу", report_sent: "Жалоба отправлена", block_error: "Ошибка блокировки, попробуйте снова",
                 select_members_alert: "Выберите участников", profile_saved: "Профиль сохранён", open_profile: "Открыть профиль", wallpaper_updated: "Обои обновлены", calling: "Звоним...", incoming_call: "Входящий звонок...", connecting: "Соединение...", connected: "Соединено",
-                wn: [["fa-palette","Настоящий Material You","Динамический цвет: весь интерфейс строится из одного цвета, даже с вашей аватарки. Новая навигация, FAB, диалоги, снекбары и волны при нажатии."],["fa-wand-magic-sparkles","Плавные анимации","Чат выезжает и тянется за пальцем при свайпе назад, чаты плавно переезжают при сортировке, диалоги и меню красиво появляются и исчезают."],["fa-pen","Редактирование и копирование","Изменяйте свои сообщения и копируйте текст из меню по долгому нажатию. Enter отправляет сообщение."],["fa-calendar-day","Даты в чате","Разделители по дням, сгруппированные пузыри, большие эмодзи и кликабельные ссылки."],["fa-bell","Уведомления","Баннеры о новых сообщениях в других чатах, счётчик непрочитанных на вкладке и иконке."],["fa-bolt","Быстрее и безопаснее","Меньше подписок к базе, лёгкая отрисовка, защита от XSS, вернулась кнопка видео-кружков, работа оболочки офлайн."]]
+                wn: [["fa-bug","3.7.1: исправления","Звонки: сигнал «занято», нет бесконечного гудка, звонок без камеры. «Печатает…» больше не зависает. Ссылки-приглашения в группы, выход из группы, звук в видео из галереи, кружки не ломаются при смене камеры, чаты грузят меньше данных."],["fa-palette","Настоящий Material You","Динамический цвет: весь интерфейс строится из одного цвета, даже с вашей аватарки. Новая навигация, FAB, диалоги, снекбары и волны при нажатии."],["fa-wand-magic-sparkles","Плавные анимации","Чат выезжает и тянется за пальцем при свайпе назад, чаты плавно переезжают при сортировке, диалоги и меню красиво появляются и исчезают."],["fa-pen","Редактирование и копирование","Изменяйте свои сообщения и копируйте текст из меню по долгому нажатию. Enter отправляет сообщение."],["fa-calendar-day","Даты в чате","Разделители по дням, сгруппированные пузыри, большие эмодзи и кликабельные ссылки."],["fa-bell","Уведомления","Баннеры о новых сообщениях в других чатах, счётчик непрочитанных на вкладке и иконке."],["fa-bolt","Быстрее и безопаснее","Меньше подписок к базе, лёгкая отрисовка, защита от XSS, вернулась кнопка видео-кружков, работа оболочки офлайн."]]
             },
             de: {
                 slogan: "Dein super-süßer Messenger!", login_btn: "Los 🚀", chats: "Chats", settings: "Einstellungen", profile: "Profil", theme: "Thema", logout: "Abmelden", save: "Profil speichern", report: "Melden",
@@ -1396,14 +1398,14 @@
                 account_blocked_desc: "Dein Konto wurde wegen Regelverstoß gesperrt.", search_in_chat: "Im Chat suchen...", round_clock_theme: "24/7-Thema", round_clock_on: "Auto-Thema 24/7 aktiv", round_clock_off: "Auto-Thema deaktiviert", tap_reveal: "Tippen zum Anzeigen", style_title: "Stil", dynamic_color: "Dynamische Farbe", dynamic_color_hint: "Material You erzeugt die ganze Palette aus einer Grundfarbe. Wähle eine Farbe oder nimm sie von deinem Avatar.",
                 whats_new: "Neuigkeiten", cool: "Super!", copy: "Kopieren", edit: "Bearbeiten", editing: "Bearbeiten", edited: "bearbeitet", copied: "Kopiert",
                 today: "Heute", yesterday: "Gestern", seed_auto: "Vom Thema", seed_avatar: "Vom Avatar", seed_custom: "Eigene Farbe",
-                members_count: "Mitglieder", in_call: "Im Anruf", wrong_code: "Falscher Code", msg_not_loaded: "Nachricht noch nicht geladen, nach oben scrollen",
+                members_count: "Mitglieder", leave_group: "Gruppe verlassen", chat_wallpaper: "Chat-Hintergrund", delete_group_all: "Gruppe für alle löschen", left_group: "Du hast die Gruppe verlassen", copy_invite: "Einladungslink kopieren", link_copied: "Einladungslink kopiert", file_too_big: "Datei zu groß (max. 5 MB)", video_too_long: "Video darf höchstens 10 Sekunden lang sein", user_busy: "Teilnehmer ist besetzt", no_answer: "Keine Antwort", nick_taken: "Dieser Nickname gehört einem anderen Nutzer", no_bio: "Keine Bio", private_group: "Private Gruppe, frag nach einem Einladungslink", camera_switch_failed: "Kamera konnte nicht gewechselt werden", voice_tap_to_send: "Aufnahme läuft, tippe zum Senden", in_call: "Im Anruf", wrong_code: "Falscher Code", msg_not_loaded: "Nachricht noch nicht geladen, nach oben scrollen",
                 nick_updated: "Nickname aktualisiert", media_msg: "📎 Medien", voice_msg: "🎤 Sprachnachricht", gift_msg: "🎁 Geschenk", call_msg: "📞 Anruf",
                 video_note_unavailable: "Videonotizen sind auf diesem Gerät nicht verfügbar", recording_cancelled: "Aufnahme abgebrochen", voice_unavailable: "Sprachaufnahme nicht verfügbar",
                 msg_placeholder: "Nachricht...", nick_placeholder: "Nickname (nur Englisch)", search_placeholder: "Buchstaben eingeben...", recovery_placeholder: "Nick eines Freundes", group_name_placeholder: "Gruppenname",
                 no_avatar: "Lege zuerst einen Avatar fest", block: "Blockieren", unblock: "Entblocken", to_archive: "Archivieren", from_archive: "Aus Archiv", user_blocked: "Nutzer blockiert", user_unblocked: "Nutzer entblockt",
                 unblock_first: "Entblocke den Nutzer zuerst", call_rejected: "Anruf abgelehnt", report_already: "Du hast diesen Nutzer bereits gemeldet", report_sent: "Meldung gesendet", block_error: "Blockieren fehlgeschlagen",
                 select_members_alert: "Mitglieder auswählen", profile_saved: "Profil gespeichert", open_profile: "Profil öffnen", wallpaper_updated: "Hintergrund aktualisiert", calling: "Anruf...", incoming_call: "Eingehender Anruf...", connecting: "Verbinde...", connected: "Verbunden",
-                wn: [["fa-palette","Echtes Material You","Dynamische Farbe: die ganze Oberfläche entsteht aus einer Grundfarbe, sogar aus deinem Avatar. Neue Navigationsleiste, FAB, Dialoge, Snackbars und Ripples."],["fa-wand-magic-sparkles","Flüssige Animationen","Chats gleiten herein und folgen beim Zurückwischen dem Finger, Chats gleiten beim Umsortieren, Dialoge und Menüs sind animiert."],["fa-pen","Bearbeiten & Kopieren","Bearbeite eigene Nachrichten und kopiere Text per Langdruck. Enter sendet."],["fa-calendar-day","Daten im Chat","Tagestrenner, gruppierte Blasen, große Emojis und klickbare Links."],["fa-bell","Benachrichtigungen","Banner für neue Nachrichten in anderen Chats, Ungelesen-Zähler im Tab und App-Icon."],["fa-bolt","Schneller & sicherer","Weniger Datenbank-Abos, leichteres Rendering, XSS-Schutz, Videonotiz-Taste ist zurück, Offline-App-Hülle."]]
+                wn: [["fa-bug","3.7.1: Fehlerbehebungen","Anrufe: Besetztzeichen, kein endloses Klingeln, Anrufe ohne Kamera. Tipp-Anzeige hängt nicht mehr. Gruppen-Einladungslinks, Gruppe verlassen, Ton in Galerie-Videos, Videonotizen beim Kamerawechsel, Chats laden weniger Daten."],["fa-palette","Echtes Material You","Dynamische Farbe: die ganze Oberfläche entsteht aus einer Grundfarbe, sogar aus deinem Avatar. Neue Navigationsleiste, FAB, Dialoge, Snackbars und Ripples."],["fa-wand-magic-sparkles","Flüssige Animationen","Chats gleiten herein und folgen beim Zurückwischen dem Finger, Chats gleiten beim Umsortieren, Dialoge und Menüs sind animiert."],["fa-pen","Bearbeiten & Kopieren","Bearbeite eigene Nachrichten und kopiere Text per Langdruck. Enter sendet."],["fa-calendar-day","Daten im Chat","Tagestrenner, gruppierte Blasen, große Emojis und klickbare Links."],["fa-bell","Benachrichtigungen","Banner für neue Nachrichten in anderen Chats, Ungelesen-Zähler im Tab und App-Icon."],["fa-bolt","Schneller & sicherer","Weniger Datenbank-Abos, leichteres Rendering, XSS-Schutz, Videonotiz-Taste ist zurück, Offline-App-Hülle."]]
             }
         };
 
@@ -1427,7 +1429,7 @@
         let activeVoiceRecord = null;
         let voiceTimerInt = null;
         let voiceRecordStart = 0;
-        let justFinishedHoldRecord = false;
+        let justFinishedHoldRecord = 0;
         let activeVideoNoteRecord = null;
         let videoNoteTimerInt = null;
         let videoNoteRecordStart = 0;
@@ -1475,7 +1477,12 @@
             80: { icon: '🌦️', ru: 'Ливневый дождь', en: 'Rain showers', de: 'Regenschauer' }, 81: { icon: '🌧️', ru: 'Ливни', en: 'Rain showers', de: 'Regenschauer' }, 82: { icon: '⛈️', ru: 'Сильные ливни', en: 'Violent showers', de: 'Heftige Schauer' }, 85: { icon: '🌨️', ru: 'Снегопад', en: 'Snow showers', de: 'Schneeschauer' }, 86: { icon: '🌨️', ru: 'Снегопад', en: 'Snow showers', de: 'Schneeschauer' },
             95: { icon: '⛈️', ru: 'Гроза', en: 'Thunderstorm', de: 'Gewitter' }, 96: { icon: '⛈️', ru: 'Гроза с градом', en: 'Thunderstorm, hail', de: 'Gewitter, Hagel' }, 99: { icon: '⛈️', ru: 'Гроза с градом', en: 'Thunderstorm, hail', de: 'Gewitter, Hagel' }
         };
-        const APP_VERSION = '3.7';
+        const APP_VERSION = '3.7.1';
+        const MAX_ATTACH_BYTES = 5 * 1024 * 1024;
+        let serverTimeOffset = 0;
+        let callRingTimer = null;
+        let typingExpiryTimer = null;
+        function serverNow() { return Date.now() + serverTimeOffset; }
         const REDUCED_MOTION = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
         const THEME_SEEDS = { 'theme-space': '#b14de8', 'theme-sunset': '#ff6a3d', 'theme-dark': '#4facfe', 'theme-light': '#3b6fe0' };
         const THEME_BAR_COLORS = { 'theme-space': '#0f0c29', 'theme-sunset': '#ff7a5c', 'theme-dark': '#232526', 'theme-light': '#e0eafc' };
@@ -2012,6 +2019,7 @@
         function cleanupChatListeners() {
             activeChatListeners.forEach(({ ref, event, handler }) => ref.off(event, handler));
             activeChatListeners = [];
+            clearTimeout(typingExpiryTimer);
         }
 
         function isChatArchived(chatId) {
@@ -2153,9 +2161,14 @@
             if(val === null) return;
             const next = val.trim();
             if(!/^[a-zA-Z0-9]+$/.test(next)) return showToast(currentLang === 'ru' ? 'Только английские буквы и цифры' : 'English letters & numbers only');
-            if(next.toLowerCase() === myId) return;
             const updatedNick = '$' + next;
-            db.ref(`users/${myId}`).update({ nick: updatedNick }).then(() => {
+            if(updatedNick === myNick) return;
+            const otherId = next.toLowerCase();
+            const check = otherId === myId ? Promise.resolve(false) : db.ref(`users/${otherId}/nick`).once('value').then(s => s.exists());
+            check.then(taken => {
+                if(taken) { showToast(t('nick_taken')); return Promise.reject('taken'); }
+                return db.ref(`users/${myId}`).update({ nick: updatedNick });
+            }).then(() => {
                 myNick = updatedNick;
                 localStorage.setItem('sladkiy_session_nick', myNick);
                 document.getElementById('profile-nick-display').innerText = myNick;
@@ -2174,7 +2187,7 @@
                     });
                 });
                 showToast(t('nick_updated'));
-            });
+            }).catch(() => {});
         }
 
         function bindBlockedWatcher() {
@@ -2395,15 +2408,32 @@
             runThemeTransition(apply, ev);
         }
 
+        function downscaleImageFile(file, maxSide = 1600, quality = 0.8) {
+            return readFileAsDataUrl(file).then(src => new Promise(resolve => {
+                if(!src) return resolve(null);
+                const img = new Image();
+                img.onerror = () => resolve(null);
+                img.onload = () => {
+                    const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                    const c = document.createElement('canvas');
+                    c.width = Math.round(img.width * scale);
+                    c.height = Math.round(img.height * scale);
+                    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                    resolve(c.toDataURL('image/jpeg', quality));
+                };
+                img.src = src;
+            }));
+        }
+
         function uploadGroupWallpaper(inp) {
-            const f = inp.files?.[0]; if(!f || !currentGroupData?.id) return;
-            const r = new FileReader();
-            r.onload = e => {
-                const wall = e.target.result;
-                db.ref(`groups/${currentGroupData.id}`).update({ wallpaper: wall });
+            const f = inp.files?.[0]; inp.value = '';
+            if(!f || !currentGroupData?.id || !isGroupAdmin(currentGroupData, myId)) return;
+            const gid = currentGroupData.id;
+            downscaleImageFile(f).then(wall => {
+                if(!wall) return;
+                db.ref(`groups/${gid}`).update({ wallpaper: wall });
                 showToast(t('wallpaper_updated'));
-            };
-            r.readAsDataURL(f);
+            });
         }
 
         function getDirectChatWallpaperKey(uid = currentChatId) {
@@ -2424,15 +2454,14 @@
         }
 
         function uploadDirectWallpaper(inp) {
-            const f = inp.files?.[0];
+            const f = inp.files?.[0]; inp.value = '';
             if(!f || !currentChatId || currentChatId.startsWith('group_') || isFavoritesChat(currentChatId)) return;
             const key = getDirectChatWallpaperKey(currentChatId);
-            const r = new FileReader();
-            r.onload = e => {
-                db.ref(`chatWallpapers/${key}`).set(e.target.result);
+            downscaleImageFile(f).then(wall => {
+                if(!wall) return;
+                db.ref(`chatWallpapers/${key}`).set(wall);
                 showToast(t('wallpaper_updated'));
-            };
-            r.readAsDataURL(f);
+            });
         }
 
         function encryptMessageText(text = '') {
@@ -2463,9 +2492,34 @@
             if('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
         }
 
+        function buildInviteLink(gid, token) {
+            return `${location.origin}${location.pathname}?join=${encodeURIComponent(gid)}&token=${encodeURIComponent(token)}`;
+        }
+
+        function copyGroupInvite() {
+            const g = currentGroupData;
+            if(!g?.id || !isGroupAdmin(g, myId)) return;
+            let token = g.inviteToken;
+            if(!token) {
+                token = Math.random().toString(36).slice(2, 10);
+                db.ref(`groups/${g.id}`).update({ inviteToken: token });
+                g.inviteToken = token;
+            }
+            const link = buildInviteLink(g.id, token);
+            const done = () => showToast(t('link_copied'));
+            if(navigator.share && matchMedia('(pointer: coarse)').matches) {
+                navigator.share({ title: g.name || 'Sladkiygramm', url: link }).catch(() => {});
+                return;
+            }
+            if(navigator.clipboard?.writeText) navigator.clipboard.writeText(link).then(done).catch(() => legacyCopy(link, done));
+            else legacyCopy(link, done);
+        }
+
         function parseJoinLink() {
+            const params = new URLSearchParams(window.location.search);
+            if(params.get('join') && params.get('token')) return { gid: params.get('join'), token: params.get('token') };
             const pathMatch = window.location.pathname.match(/\/join\/([^/?#]+)/);
-            const token = new URLSearchParams(window.location.search).get('token');
+            const token = params.get('token');
             if(!pathMatch || !pathMatch[1] || !token) return null;
             return { gid: decodeURIComponent(pathMatch[1]), token };
         }
@@ -2479,10 +2533,13 @@
             }
             db.ref(`groups/${invite.gid}`).once('value', snap => {
                 const g = snap.val();
+                const cleanUrl = () => history.replaceState(history.state, '', window.location.pathname.replace(/\/join\/[^/?#]+/, '/'));
                 if(!g || g.inviteToken !== invite.token) {
+                    cleanUrl();
                     showToast(langData[currentLang].invalid_link);
                     return;
                 }
+                if(g.members && g.members[myId]) { cleanUrl(); openChat(invite.gid); return; }
                 pendingJoinData = { gid: invite.gid, token: invite.token, group: g };
                 const av = document.getElementById('join-preview-avatar');
                 applyAvatar(av, g.avatar, g.name, 'fa-users');
@@ -2507,7 +2564,7 @@
                 unread: 0
             });
             closeModal('join-confirm-modal');
-            history.replaceState({}, '', window.location.origin + window.location.pathname.replace(/\/join\/[^/?#]+/, '/'));
+            history.replaceState(history.state, '', window.location.pathname.replace(/\/join\/[^/?#]+/, '/'));
             showToast(langData[currentLang].join_success);
             openChat(gid);
             pendingJoinData = null;
@@ -2559,7 +2616,7 @@
         }
 
         function handleSendAction() {
-            if(justFinishedHoldRecord) { justFinishedHoldRecord = false; return; }
+            if(Date.now() - justFinishedHoldRecord < 700) { justFinishedHoldRecord = 0; return; }
             if(justFinishedVideoHold) { justFinishedVideoHold = false; return; }
             if(!canInteractWithCurrentChat()) return;
             const txt = document.getElementById('msg-input').value.trim();
@@ -2590,7 +2647,9 @@
 
         function stopHoldVoiceRecord() {
             clearTimeout(startHoldVoiceRecord.tid);
-            if(activeVoiceRecord && activeVoiceRecord.mode === 'hold') { stopVoiceRecordingAndSend(); justFinishedHoldRecord = true; }
+            // Finger released while the mic permission prompt / getUserMedia was still pending
+            if(startVoiceRecording.pending && startVoiceRecording.pendingMode === 'hold') startVoiceRecording.releasedEarly = true;
+            if(activeVoiceRecord && activeVoiceRecord.mode === 'hold') { stopVoiceRecordingAndSend(); justFinishedHoldRecord = Date.now(); }
         }
 
         function pickRecorderMimeType() {
@@ -2603,6 +2662,8 @@
         async function startVoiceRecording(mode='hold') {
             if(activeVoiceRecord || startVoiceRecording.pending) return;
             startVoiceRecording.pending = true;
+            startVoiceRecording.pendingMode = mode;
+            startVoiceRecording.releasedEarly = false;
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({audio:true});
                 const targetChat = currentChatId;
@@ -2623,6 +2684,11 @@
                 voiceRecordStart = Date.now();
                 activeVoiceRecord = record;
                 rec.start();
+                if(mode === 'hold' && startVoiceRecording.releasedEarly) {
+                    // Don't leave a "hold" recording without a finger on the button: switch to tap mode
+                    record.mode = 'tap';
+                    showToast(t('voice_tap_to_send'));
+                }
                 navigator.vibrate?.(15);
                 document.getElementById('voice-recording').style.display = 'flex';
                 document.getElementById('send-btn').classList.add('recording');
@@ -2676,37 +2742,68 @@
             if(document.getElementById('msg-input').value.trim() || selectedMedia.length || activeVideoNoteRecord || editingMsg) return;
             if(e && e.type === 'mousedown' && e.button !== 0) return;
             if(e && e.cancelable) e.preventDefault();
+            if(startHoldVideoNoteRecord.pending) return;
+            startHoldVideoNoteRecord.pending = true;
+            startHoldVideoNoteRecord.releasedEarly = false;
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: currentCameraFacing, width: { ideal: 720 }, height: { ideal: 960 } },
+                    video: { facingMode: currentCameraFacing, width: { ideal: 720 }, height: { ideal: 720 } },
                     audio: true
                 });
+                // Finger already lifted while the permission prompt was open: don't start a recording nobody can stop
+                if(startHoldVideoNoteRecord.releasedEarly) { stream.getTracks().forEach(tr => tr.stop()); return; }
                 const chunks = [];
                 const targetChat = currentChatId;
+                const preview = document.getElementById('video-note-preview');
+                preview.muted = true;
+                preview.srcObject = stream;
+                preview.play?.().catch(() => {});
+                // Record a square canvas fed by the preview, not the camera stream itself:
+                // the camera can then be flipped mid-recording (MediaRecorder dies when its tracks change)
+                const SIDE = 480;
+                const canvas = document.createElement('canvas');
+                canvas.width = SIDE; canvas.height = SIDE;
+                const ctx = canvas.getContext('2d');
+                const canvasStream = canvas.captureStream ? canvas.captureStream(30) : null;
+                const recStream = canvasStream ? new MediaStream([...canvasStream.getVideoTracks(), ...stream.getAudioTracks()]) : stream;
                 const mimeType = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'].find(m => MediaRecorder.isTypeSupported?.(m)) || '';
                 const recOpts = { videoBitsPerSecond: 520000, audioBitsPerSecond: 64000 };
                 if(mimeType) recOpts.mimeType = mimeType;
-                const rec = new MediaRecorder(stream, recOpts);
+                const rec = new MediaRecorder(recStream, recOpts);
+                const record = { rec, stream, canvasStream, drawing: !!canvasStream, raf: 0 };
+                const draw = () => {
+                    if(!record.drawing) return;
+                    const vw = preview.videoWidth, vh = preview.videoHeight;
+                    if(vw && vh) {
+                        const side = Math.min(vw, vh);
+                        ctx.drawImage(preview, (vw - side) / 2, (vh - side) / 2, side, side, 0, 0, SIDE, SIDE);
+                    }
+                    record.raf = requestAnimationFrame(draw);
+                };
                 rec.ondataavailable = ev => ev.data.size && chunks.push(ev.data);
                 rec.onstop = () => {
-                    stream.getTracks().forEach(tr => tr.stop());
+                    record.drawing = false;
+                    cancelAnimationFrame(record.raf);
+                    record.stream.getTracks().forEach(tr => tr.stop());
+                    record.canvasStream?.getTracks().forEach(tr => tr.stop());
                     if(!chunks.length || Date.now() - videoNoteRecordStart < 500) return;
-                    const blob = new Blob(chunks, { type: rec.mimeType || 'video/webm' });
+                    const type = rec.mimeType || 'video/webm';
+                    const blob = new Blob(chunks, { type });
+                    const ext = type.includes('mp4') ? 'mp4' : 'webm';
                     const reader = new FileReader();
                     reader.onload = ev => {
                         sendPayload({
                             text: '',
                             type: 'media',
-                            media: [{ kind: 'video', data: ev.target.result, name: `video_note_${Date.now()}.webm`, isVideoNote: true }]
+                            media: [{ kind: 'video', data: ev.target.result, name: `video_note_${Date.now()}.${ext}`, isVideoNote: true }]
                         }, targetChat);
                     };
                     reader.readAsDataURL(blob);
-                    stream.getTracks().forEach(t => t.stop());
                 };
                 videoNoteRecordStart = Date.now();
-                activeVideoNoteRecord = { rec, stream };
-                rec.start();
-                document.getElementById('video-note-preview').srcObject = stream;
+                activeVideoNoteRecord = record;
+                draw();
+                rec.start(250);
                 document.getElementById('video-note-overlay').classList.add('active');
                 document.getElementById('video-note-btn').classList.add('recording');
                 videoNoteTimerInt = setInterval(() => {
@@ -2720,47 +2817,48 @@
             } catch(e) {
                 console.log('video note disabled', e);
                 showToast(t('video_note_unavailable'));
+            } finally {
+                startHoldVideoNoteRecord.pending = false;
             }
         }
 
         function stopHoldVideoNoteRecord() {
+            if(startHoldVideoNoteRecord.pending) startHoldVideoNoteRecord.releasedEarly = true;
             if(!activeVideoNoteRecord) return;
             clearInterval(videoNoteTimerInt);
             videoNoteTimerInt = null;
             document.getElementById('video-note-overlay').classList.remove('active');
             document.getElementById('video-note-btn').classList.remove('recording');
-            const preview = document.getElementById('video-note-preview');
-            preview.srcObject = null;
             const recorder = activeVideoNoteRecord.rec;
             activeVideoNoteRecord = null;
             try { recorder.stop(); } catch(e) {}
+            document.getElementById('video-note-preview').srcObject = null;
             justFinishedVideoHold = true;
             setTimeout(() => { justFinishedVideoHold = false; }, 400);
             updateSendButtonState();
         }
 
         async function switchVideoNoteCamera() {
-            if(!activeVideoNoteRecord) return;
-            currentCameraFacing = currentCameraFacing === 'user' ? 'environment' : 'user';
+            const record = activeVideoNoteRecord;
+            if(!record) return;
+            if(!record.canvasStream) { showToast(t('camera_switch_failed')); return; }
+            const nextFacing = currentCameraFacing === 'user' ? 'environment' : 'user';
             try {
-                const replacement = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: currentCameraFacing, width: { ideal: 720 }, height: { ideal: 960 } },
-                    audio: true
+                const camera = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: nextFacing, width: { ideal: 720 }, height: { ideal: 720 } },
+                    audio: false
                 });
-                const nextVideoTrack = replacement.getVideoTracks()[0];
-                const nextAudioTrack = replacement.getAudioTracks()[0];
-                const oldStream = activeVideoNoteRecord.stream;
-                const recorderStream = activeVideoNoteRecord.rec.stream;
-                const oldTracks = recorderStream.getTracks();
-                oldTracks.forEach(t => recorderStream.removeTrack(t));
-                if(nextVideoTrack) recorderStream.addTrack(nextVideoTrack);
-                if(nextAudioTrack) recorderStream.addTrack(nextAudioTrack);
-                oldStream?.getTracks().forEach(t => t.stop());
-                activeVideoNoteRecord.stream = replacement;
-                document.getElementById('video-note-preview').srcObject = replacement;
+                if(activeVideoNoteRecord !== record) { camera.getTracks().forEach(tr => tr.stop()); return; }
+                currentCameraFacing = nextFacing;
+                // Keep the microphone track (it feeds the recorder); replace only the camera
+                record.stream.getVideoTracks().forEach(tr => tr.stop());
+                record.stream = new MediaStream([...camera.getVideoTracks(), ...record.stream.getAudioTracks()]);
+                const preview = document.getElementById('video-note-preview');
+                preview.srcObject = record.stream;
+                preview.play?.().catch(() => {});
             } catch(e) {
                 console.log('switch video-note camera failed', e);
-                showToast('Не удалось перевернуть камеру');
+                showToast(t('camera_switch_failed'));
             }
         }
 
@@ -2788,6 +2886,7 @@
                     return;
                 }
                 if(!(file.type || '').startsWith('image/')) {
+                    if(file.size > MAX_ATTACH_BYTES) { showToast(t('file_too_big')); return resolve(null); }
                     const r = new FileReader();
                     r.onload = e => resolve({ kind:'file', data: e.target.result, name:file.name || `file_${idx+1}`, mime:file.type || 'application/octet-stream', size:file.size || 0 });
                     r.readAsDataURL(file);
@@ -2795,6 +2894,8 @@
                 }
                 const img = new Image();
                 const fr = new FileReader();
+                img.onerror = () => resolve(null);
+                fr.onerror = () => resolve(null);
                 fr.onload = e => { img.onload = () => {
                         const maxW = 1280;
                         const scale = Math.min(1, maxW / img.width);
@@ -2819,52 +2920,83 @@
             return new Blob([arr], { type: mime });
         }
 
+        function readFileAsDataUrl(file) {
+            return new Promise(resolve => {
+                const fr = new FileReader();
+                fr.onload = e => resolve(e.target.result);
+                fr.onerror = () => resolve(null);
+                fr.readAsDataURL(file);
+            });
+        }
+
         function compressVideoFile(file) {
             return new Promise(resolve => {
+                let settled = false;
                 const url = URL.createObjectURL(file);
+                const finish = val => { if(settled) return; settled = true; URL.revokeObjectURL(url); resolve(val); };
+                const sendOriginal = () => {
+                    if(file.size > MAX_ATTACH_BYTES) { showToast(t('file_too_big')); return finish(null); }
+                    readFileAsDataUrl(file).then(finish);
+                };
                 const v = document.createElement('video');
                 v.preload = 'metadata';
-                v.muted = true;
                 v.playsInline = true;
                 v.src = url;
+                v.onerror = () => sendOriginal();
                 v.onloadedmetadata = async () => {
-                    if(v.duration > 10) {
-                        showToast('Видео должно быть до 10 секунд');
-                        URL.revokeObjectURL(url);
-                        return resolve(null);
-                    }
+                    if(v.duration > 10.5) { showToast(t('video_too_long')); return finish(null); }
+                    // Small clips: keep original quality and sound, no re-encoding
+                    if(file.size <= 2.5 * 1024 * 1024) return sendOriginal();
+                    const mime = ['video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported?.(m));
                     const canvas = document.createElement('canvas');
-                    const scale = Math.min(1, 640 / (v.videoWidth || 640));
-                    canvas.width = Math.round((v.videoWidth || 640) * scale);
-                    canvas.height = Math.round((v.videoHeight || 360) * scale);
-                    const stream = canvas.captureStream(20);
-                    const preferred = MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus') ? 'video/webm;codecs=vp8,opus' : 'video/webm';
-                    const rec = new MediaRecorder(stream, { mimeType: preferred, videoBitsPerSecond: 420000, audioBitsPerSecond: 64000 });
-                    const chunks = [];
-                    rec.ondataavailable = e => { if(e.data.size) chunks.push(e.data); };
-                    rec.onstop = () => {
-                        const blob = new Blob(chunks, { type: 'video/webm' });
-                        const fr = new FileReader();
-                        fr.onload = e => resolve(e.target.result);
-                        fr.readAsDataURL(blob);
-                        URL.revokeObjectURL(url);
-                    };
-                    rec.start(200);
-                    const ctx = canvas.getContext('2d');
-                    const draw = () => {
-                        if(v.paused || v.ended) return;
-                        ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
-                        requestAnimationFrame(draw);
-                    };
-                    v.play();
-                    draw();
-                    setTimeout(() => {
-                        rec.stop();
-                        v.pause();
-                        stream.getTracks().forEach(t => t.stop());
-                    }, Math.min(10000, Math.ceil(v.duration * 1000) + 120));
+                    if(!mime || !canvas.captureStream) return sendOriginal();
+                    let audioCtx = null;
+                    try {
+                        const scale = Math.min(1, 720 / Math.max(v.videoWidth || 720, v.videoHeight || 720));
+                        canvas.width = Math.round((v.videoWidth || 640) * scale);
+                        canvas.height = Math.round((v.videoHeight || 360) * scale);
+                        const tracks = [...canvas.captureStream(24).getVideoTracks()];
+                        // Route the clip's audio into the recording (canvas streams have no sound)
+                        try {
+                            const AC = window.AudioContext || window.webkitAudioContext;
+                            if(AC) {
+                                audioCtx = new AC();
+                                const dest = audioCtx.createMediaStreamDestination();
+                                audioCtx.createMediaElementSource(v).connect(dest);
+                                tracks.push(...dest.stream.getAudioTracks());
+                                await audioCtx.resume?.();
+                            }
+                        } catch(e) { audioCtx = null; }
+                        const rec = new MediaRecorder(new MediaStream(tracks), { mimeType: mime, videoBitsPerSecond: 700000, audioBitsPerSecond: 96000 });
+                        const chunks = [];
+                        rec.ondataavailable = e => { if(e.data.size) chunks.push(e.data); };
+                        rec.onstop = () => {
+                            tracks.forEach(tr => tr.stop());
+                            audioCtx?.close?.();
+                            const blob = new Blob(chunks, { type: mime.split(';')[0] });
+                            if(blob.size > MAX_ATTACH_BYTES) { showToast(t('file_too_big')); return finish(null); }
+                            readFileAsDataUrl(blob).then(finish);
+                        };
+                        const ctx = canvas.getContext('2d');
+                        let stopped = false;
+                        const stop = () => { if(stopped) return; stopped = true; v.pause(); try { rec.stop(); } catch(e) { finish(null); } };
+                        const draw = () => {
+                            if(stopped) return;
+                            ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
+                            if(!v.ended) requestAnimationFrame(draw);
+                        };
+                        v.onended = stop;
+                        try { await v.play(); }
+                        catch(e) { v.muted = true; await v.play(); }
+                        rec.start(250);
+                        draw();
+                        setTimeout(stop, Math.min(11000, Math.ceil(v.duration * 1000) + 300));
+                    } catch(e) {
+                        console.log('video compress failed', e);
+                        audioCtx?.close?.();
+                        sendOriginal();
+                    }
                 };
-                v.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
             });
         }
 
@@ -3107,7 +3239,9 @@
             localStorage.setItem('sladkiy_session_user', myId);
             localStorage.setItem('sladkiy_session_nick', myNick);
             const presenceRef = db.ref(`users/${myId}`);
-            presenceRef.update({ nick: myNick });
+            // Don't overwrite a custom nickname with the login spelling
+            db.ref(`users/${myId}/nick`).transaction(cur => cur || myNick);
+            db.ref('.info/serverTimeOffset').on('value', s => { serverTimeOffset = Number(s.val()) || 0; });
             // Re-arm presence after every reconnect (otherwise a network blip leaves the user "offline" forever)
             db.ref('.info/connected').on('value', snap => {
                 if(snap.val() !== true) return;
@@ -3117,7 +3251,7 @@
             });
             Promise.all(['avatar', 'nick', 'bio', 'loginCode'].map(f => db.ref(`users/${myId}/${f}`).once('value'))).then(([av, nk, bio, code]) => {
                 myAvatar = av.val() || '';
-                if(nk.val()) myNick = nk.val();
+                if(nk.val()) { myNick = nk.val(); localStorage.setItem('sladkiy_session_nick', myNick); }
                 document.getElementById('edit-bio').value = bio.val() || '';
                 document.getElementById('my-secret-code').innerText = code.val() || '----';
                 updateProfileUI();
@@ -3126,6 +3260,8 @@
             });
             peer = new Peer(myId);
             peer.on('call', call => {
+                // Already talking to someone else: drop the extra media call
+                if(callActive && activeCall && activeCall.peer !== call.peer) { try { call.close(); } catch(e) {} return; }
                 activeCall = call;
                 if(currentCallMeta?.direction === 'incoming' && localStream) {
                     attachPeerCallEvents(call);
@@ -3142,6 +3278,7 @@
                 setupConnectionEvents(conn);
             });
             peer.on('error', err => console.log('peer error', err?.type || err));
+            peer.on('disconnected', () => setTimeout(() => { try { if(peer && !peer.destroyed && peer.disconnected) peer.reconnect(); } catch(e) {} }, 1500));
             ensureFavoritesChat();
             bindBlockedWatcher();
             bindIncomingCallListener();
@@ -3220,7 +3357,14 @@
                 if(!callId || currentCallSessionId === callId) return;
                 db.ref(`callSessions/${callId}`).once('value', sessionSnap => {
                     const session = sessionSnap.val();
-                    if(!session || session.callee !== myId || session.status !== 'ringing') return;
+                    if(!session || session.callee !== myId || session.status !== 'ringing') {
+                        if(!session) db.ref(`users/${myId}/incomingCall`).remove();
+                        return;
+                    }
+                    // Stale invite (caller closed the app while ringing)
+                    if(serverNow() - Number(session.createdAt || 0) > 60000) { db.ref(`users/${myId}/incomingCall`).remove(); return; }
+                    // Already in another call: answer "busy" instead of hijacking the current call
+                    if(currentCallSessionId && currentCallSessionId !== callId) { db.ref(`callSessions/${callId}`).update({ status: 'busy' }); return; }
                     openIncomingCallUI(callId, session);
                 });
             });
@@ -3653,9 +3797,21 @@
             if(isFavoritesChat(selectedIdForMenu)) {
                 document.querySelector('#delete-chat-modal [data-key="delete_me"]').innerText = langData[currentLang].clear_favorites || 'Clear favorites chat';
                 document.querySelector('#delete-chat-modal [data-key="delete_all"]').style.display = 'none';
+            } else if(selectedIdForMenu?.startsWith('group_')) {
+                // Groups: anyone can leave, only the owner can delete the group for everyone
+                const allBtn = document.querySelector('#delete-chat-modal [data-key="delete_all"]');
+                document.querySelector('#delete-chat-modal [data-key="delete_me"]').innerText = t('leave_group');
+                allBtn.innerText = t('delete_group_all');
+                allBtn.style.display = 'none';
+                const gid = selectedIdForMenu;
+                Promise.all([db.ref(`groups/${gid}/owner`).once('value'), db.ref(`groups/${gid}/admin`).once('value')]).then(([o, a]) => {
+                    if(selectedIdForMenu === gid && (o.val() || a.val()) === myId) allBtn.style.display = 'block';
+                });
             } else {
                 document.querySelector('#delete-chat-modal [data-key="delete_me"]').innerText = langData[currentLang].delete_me;
-                document.querySelector('#delete-chat-modal [data-key="delete_all"]').style.display = 'block';
+                const allBtn = document.querySelector('#delete-chat-modal [data-key="delete_all"]');
+                allBtn.innerText = langData[currentLang].delete_all;
+                allBtn.style.display = 'block';
             }
             hideAllMenus();
             openModal('delete-chat-modal');
@@ -3673,16 +3829,53 @@
                 if(currentChatId === cid) openChat(cid);
                 return;
             }
+            if(cid.startsWith('group_')) { leaveOrDeleteGroup(cid, everyone); return; }
             db.ref(`users/${myId}/chats/${cid}`).remove();
             db.ref(`users/${myId}/drafts/${cid}`).remove();
             removeChatItem(cid, true);
             if(everyone) {
                 db.ref(`messages/${getMessagePath(cid)}`).remove();
                 db.ref(`pins/${getMessagePath(cid)}`).remove();
-                if(cid.startsWith('group_')) db.ref(`groups/${cid}`).remove();
-                else db.ref(`users/${cid}/chats/${myId}`).remove();
+                db.ref(`users/${cid}/chats/${myId}`).remove();
             }
             if(currentChatId === cid) closeChat();
+        }
+
+        function leaveOrDeleteGroup(gid, everyone) {
+            db.ref(`users/${myId}/drafts/${gid}`).remove();
+            removeChatItem(gid, true);
+            if(currentChatId === gid) closeChat();
+            db.ref(`groups/${gid}`).once('value', snap => {
+                const g = snap.val();
+                if(!g) { db.ref(`users/${myId}/chats/${gid}`).remove(); return; }
+                const members = Object.keys(g.members || {});
+                const others = members.filter(uid => uid !== myId);
+                const isOwner = isGroupOwner(g, myId);
+                const wipe = () => {
+                    const updates = { [`groups/${gid}`]: null, [`messages/${gid}`]: null, [`pins/${gid}`]: null, [`groupTyping/${gid}`]: null, [`users/${myId}/chats/${gid}`]: null };
+                    members.forEach(uid => { updates[`users/${uid}/chats/${gid}`] = null; });
+                    return db.ref().update(updates);
+                };
+                if(everyone) {
+                    if(!isOwner) { showToast(t('only_creator_edit_group')); return; }
+                    wipe();
+                    return;
+                }
+                if(!others.length) { wipe(); showToast(t('left_group')); return; }
+                const updates = {
+                    [`groups/${gid}/members/${myId}`]: null,
+                    [`groups/${gid}/admins/${myId}`]: null,
+                    [`users/${myId}/chats/${gid}`]: null
+                };
+                if(isOwner) {
+                    // Hand the group over instead of leaving it without an owner
+                    const next = others.find(uid => (g.admins || {})[uid]) || others[0];
+                    updates[`groups/${gid}/owner`] = next;
+                    updates[`groups/${gid}/admin`] = next;
+                    updates[`groups/${gid}/admins/${next}`] = true;
+                }
+                db.ref().update(updates).then(() => showToast(t('left_group')));
+            });
         }
 
         /* === GROUP CREATION (FIXED) === */
@@ -3698,12 +3891,13 @@
             updateChannelToggleVisual(false);
             const list = document.getElementById('group-user-list');
             list.innerHTML = '';
+            const token = openGroupCreator.token = (openGroupCreator.token || 0) + 1;
 
             db.ref(`users/${myId}/chats`).once('value', chatSnap => {
                 const ids = Object.keys(chatSnap.val() || {}).filter(uid => !uid.startsWith('group_') && !isFavoritesChat(uid));
                 ids.forEach(uid => {
                     fetchUserProfile(uid).then(u => {
-                        if(!u.exists) return;
+                        if(!u.exists || token !== openGroupCreator.token) return;
                         const div = document.createElement('div');
                         div.className = 'user-check-item';
                         div.onclick = () => {
@@ -3752,7 +3946,7 @@
                 isPrivate: true,
                 inviteToken,
                 fixedPrefix,
-                inviteLink: `https://sladkiy.app/join/${gid}?token=${inviteToken}`
+                inviteLink: buildInviteLink(gid, inviteToken)
             });
 
             for(let uid in members) {
@@ -3814,7 +4008,12 @@
             chatRoom.classList.add('active');
             chatRoom.addEventListener('animationend', () => { if(chatRoom.classList.contains('active')) chatRoom.classList.add('settled'); }, { once: true });
             document.getElementById('archive-screen').classList.remove('active');
-            if((Number(chatMetaMap[id]?.unread) || 0) > 0 || !chatMetaMap[id]) db.ref(`users/${myId}/chats/${id}/unread`).set(0);
+            {
+                // Only reset an existing counter: writing unread=0 for a chat we merely peeked at creates an empty chat entry
+                const unreadRef = db.ref(`users/${myId}/chats/${id}/unread`);
+                if((Number(chatMetaMap[id]?.unread) || 0) > 0) unreadRef.set(0);
+                else if(!chatMetaMap[id]) unreadRef.once('value', s => { if(Number(s.val()) > 0) unreadRef.set(0); });
+            }
             const area = document.getElementById('messages-area');
             const bubble = document.getElementById('typing-bubble');
             area.innerHTML = '<div id="empty-placeholder" class="empty-chat-placeholder"><div class="ec-icon">🍬</div><div class="ec-title" data-key="new_chat_title">New Chat</div><div class="ec-text" data-key="new_chat_desc">Write something to start history. Be careful with scammers!</div></div>';
@@ -3857,7 +4056,7 @@
                 applyAvatar(hAv, cached.avatar, cached.name, 'fa-users');
                 statusEl.innerText = '';
                 const groupRef = db.ref(`groups/${id}`);
-                const typingRef = db.ref(`groups/${id}/typing`);
+                const typingRef = db.ref(`groupTyping/${id}`);
                 let groupSig = '';
                 let lastTypers = {};
                 const groupHandler = s => {
@@ -3882,17 +4081,19 @@
                     updateSendButtonState();
                 };
                 trackChatListener(groupRef, 'value', groupHandler);
-                trackChatListener(typingRef, 'value', t2 => {
-                    const typers = t2.val() || {};
+                let typers = {};
+                const evalTypers = () => {
+                    clearTimeout(typingExpiryTimer);
+                    if(currentChatId !== id) return;
                     const activeTypers = [];
                     Object.keys(typers).forEach(uid => {
                         if(uid === myId) return;
                         const raw = typers[uid];
-                        const ts = typeof raw === 'object' ? Number(raw.ts || 0) : Date.now();
-                        const isActive = typeof raw === 'object' ? (Date.now() - ts < 6000) : Boolean(raw);
+                        const isActive = raw && typeof raw === 'object' ? (serverNow() - Number(raw.ts || 0) < 6000) : Boolean(raw);
                         if(isActive) activeTypers.push(uid);
-                        else if(typeof raw === 'object') db.ref(`groups/${id}/typing/${uid}`).remove();
                     });
+                    // Re-check soon: if the typer vanished without clearing the flag, the indicator expires by itself
+                    if(activeTypers.length) typingExpiryTimer = setTimeout(evalTypers, 1500);
                     lastTypers = Object.fromEntries(activeTypers.map(u => [u, true]));
                     if(activeTypers.length > 0) {
                         const firstUser = knownUsers[activeTypers[0]] || {};
@@ -3904,7 +4105,8 @@
                         scheduleGroupOnlineStatus();
                         showTypingBubble(false);
                     }
-                });
+                };
+                trackChatListener(typingRef, 'value', t2 => { typers = t2.val() || {}; evalTypers(); });
             } else {
                 applyChatWallpaper('');
                 const roomUser = { ...cached };
@@ -3930,9 +4132,12 @@
                 const typingRef = db.ref(`users/${id}/chats/${myId}/typing`);
                 const wallpaperRef = db.ref(`chatWallpapers/${getDirectChatWallpaperKey(id)}`);
                 trackChatListener(wallpaperRef, 'value', ws => applyChatWallpaper(safeUrl(ws.val() || '')));
-                trackChatListener(typingRef, 'value', tSnap => {
-                    const typingVal = tSnap.val();
-                    const isTyping = typingVal && typeof typingVal === 'object' ? (Date.now() - Number(typingVal.ts || 0) < 6000) : Boolean(typingVal);
+                let typingVal = null;
+                const evalPeerTyping = () => {
+                    clearTimeout(typingExpiryTimer);
+                    if(currentChatId !== id) return;
+                    const isTyping = typingVal && typeof typingVal === 'object' ? (serverNow() - Number(typingVal.ts || 0) < 6000) : Boolean(typingVal);
+                    if(isTyping) typingExpiryTimer = setTimeout(evalPeerTyping, 1500);
                     peerTyping = isTyping;
                     if(isTyping) {
                         statusEl.innerText = langData[currentLang].typing;
@@ -3942,7 +4147,8 @@
                         showTypingBubble(false);
                         renderRoomUser();
                     }
-                });
+                };
+                trackChatListener(typingRef, 'value', tSnap => { typingVal = tSnap.val(); evalPeerTyping(); });
                 const blockedByMeRef = db.ref(`blocks/${myId}/${id}`);
                 const blockedMeRef = db.ref(`blocks/${id}/${myId}`);
                 trackChatListener(blockedByMeRef, 'value', s => {
@@ -4011,36 +4217,18 @@
                 }
             };
 
-            messagesRef.orderByKey().limitToLast(120).once('value', snap => {
-                if(activeMessagesCid !== cid) return;
-                const live = chatMessageBuffer.slice();
-                chatMessageBuffer = [];
-                snap.forEach(child => {
-                    const msg = child.val();
-                    if(msg?.deletedFor && msg.deletedFor[myId]) return;
-                    chatMessageBuffer.push({ key: child.key, msg });
-                });
-                live.forEach(item => { if(!chatMessageBuffer.some(m => m.key === item.key)) chatMessageBuffer.push(item); });
-                loadedRangeStart = 0;
-                oldestLoadedKey = chatMessageBuffer[0]?.key || null;
-                hasOlderMessages = Boolean(oldestLoadedKey) && snap.numChildren() >= 120;
-                visibleMessageEnd = chatMessageBuffer.length;
-                visibleMessageStart = trimWindowByChars(visibleMessageEnd, MESSAGE_CHAR_WINDOW);
-                rerenderVisibleMessages(true);
-                area.scrollTop = area.scrollHeight;
-                lastNearBottom = true;
-                markRead(chatMessageBuffer);
-            });
-
-            trackChatListener(messagesRef.limitToLast(1), 'child_added', s => {
+            const onAdded = s => {
                 if(activeMessagesCid !== cid) return;
                 const msg = s.val();
                 if(!msg || (msg.deletedFor && msg.deletedFor[myId])) return;
                 const existingIdx = chatMessageBuffer.findIndex(m => m.key === s.key);
                 const wasNearBottom = isNearBottom(area) || msg.from === myId;
                 if(existingIdx !== -1) {
+                    // Replay of the last already-loaded message: refresh only if it actually changed
+                    if(JSON.stringify(chatMessageBuffer[existingIdx].msg) === JSON.stringify(msg)) return;
                     chatMessageBuffer[existingIdx].msg = msg;
                     if(document.getElementById(`msg-${s.key}`)) renderMsg(s.key, msg, isGroup, true, wasNearBottom);
+                    return;
                 } else {
                     const prevVisibleStart = visibleMessageStart;
                     chatMessageBuffer.push({ key: s.key, msg });
@@ -4065,13 +4253,8 @@
                     if(msg.type === 'call_invite') showLocalNotification(msg.fromNick || 'Incoming call', t('incoming_call'), id);
                     else if(msg.type === 'text' || msg.type === 'media' || msg.type === 'voice') showLocalNotification(msg.fromNick || 'New message', decryptMessageText(msg.text || '') || (msg.type === 'voice' ? t('voice_msg') : t('media_msg')), id);
                 }
-            });
-            trackChatListener(messagesRef, 'child_removed', s => {
-                if(activeMessagesCid !== cid) return;
-                removeMessageFromBuffer(s.key);
-                removeMessageElement(s.key);
-            });
-            trackChatListener(messagesRef, 'child_changed', s => {
+            };
+            const onChanged = s => {
                 if(activeMessagesCid !== cid) return;
                 const val = s.val();
                 if(!val) return;
@@ -4084,6 +4267,41 @@
                 if(idx === -1) return;
                 chatMessageBuffer[idx].msg = val;
                 if(document.getElementById(`msg-${s.key}`)) renderMsg(s.key, val, isGroup, true, isNearBottom(area));
+            };
+            // Live updates: the last 120 messages for edits/reactions/deletes, and only *new* keys for additions.
+            // (Listening on the bare messages ref would download the whole chat history, media included.)
+            const windowQuery = messagesRef.orderByKey().limitToLast(120);
+            trackChatListener(windowQuery, 'child_changed', onChanged);
+            trackChatListener(windowQuery, 'child_removed', s => {
+                if(activeMessagesCid !== cid) return;
+                // A limit query also "removes" messages that just slid out of the window; check it was really deleted
+                messagesRef.child(`${s.key}/from`).once('value', f => {
+                    if(f.exists() || activeMessagesCid !== cid) return;
+                    removeMessageFromBuffer(s.key);
+                    removeMessageElement(s.key);
+                });
+            });
+            windowQuery.once('value', snap => {
+                if(activeMessagesCid !== cid) return;
+                chatMessageBuffer = [];
+                let lastKey = null;
+                snap.forEach(child => {
+                    lastKey = child.key;
+                    const msg = child.val();
+                    if(msg?.deletedFor && msg.deletedFor[myId]) return;
+                    chatMessageBuffer.push({ key: child.key, msg });
+                });
+                loadedRangeStart = 0;
+                oldestLoadedKey = chatMessageBuffer[0]?.key || null;
+                hasOlderMessages = Boolean(oldestLoadedKey) && snap.numChildren() >= 120;
+                visibleMessageEnd = chatMessageBuffer.length;
+                visibleMessageStart = trimWindowByChars(visibleMessageEnd, MESSAGE_CHAR_WINDOW);
+                rerenderVisibleMessages(true);
+                area.scrollTop = area.scrollHeight;
+                lastNearBottom = true;
+                markRead(chatMessageBuffer);
+                // startAt(lastKey) also replays anything that arrived while we were offline
+                trackChatListener(lastKey ? messagesRef.orderByKey().startAt(lastKey) : messagesRef.orderByKey(), 'child_added', onAdded);
             });
         }
 
@@ -4164,11 +4382,13 @@
             const chatId = currentChatId;
             const now = Date.now();
             if(now - lastTypingSentAt > 2500 || typingTarget !== chatId) {
+                const fresh = typingTarget !== chatId;
                 lastTypingSentAt = now;
                 typingTarget = chatId;
-                const payload = { active: true, ts: firebase.database.ServerValue.TIMESTAMP };
-                if(chatId.startsWith('group_')) db.ref(`groups/${chatId}/typing/${myId}`).set(payload);
-                else db.ref(`users/${myId}/chats/${chatId}/typing`).set(payload);
+                const ref = typingRefFor(chatId);
+                ref.set({ active: true, ts: firebase.database.ServerValue.TIMESTAMP });
+                // If the tab dies mid-typing, the server clears the flag
+                if(fresh) ref.onDisconnect().remove();
             }
             clearTimeout(typingTimeout);
             typingTimeout = setTimeout(stopTypingSignal, 3500);
@@ -4180,8 +4400,13 @@
             typingTarget = null;
             lastTypingSentAt = 0;
             if(!chatId || !myId || isFavoritesChat(chatId)) return;
-            if(chatId.startsWith('group_')) db.ref(`groups/${chatId}/typing/${myId}`).remove();
-            else db.ref(`users/${myId}/chats/${chatId}/typing`).remove();
+            typingRefFor(chatId).remove();
+        }
+
+        // Group typing lives outside groups/{id} so that the group 'value' listener
+        // (which carries avatar + wallpaper) is not re-downloaded on every keystroke.
+        function typingRefFor(chatId) {
+            return chatId.startsWith('group_') ? db.ref(`groupTyping/${chatId}/${myId}`) : db.ref(`users/${myId}/chats/${chatId}/typing`);
         }
 
         function checkEmptyChat() {
@@ -4707,6 +4932,7 @@
                 document.getElementById('group-desc-input').disabled = !canEdit;
                 document.getElementById('group-add-member-btn').style.display = canEdit ? 'block' : 'none';
                 document.getElementById('group-wallpaper-btn').style.display = canEdit ? 'block' : 'none';
+                document.getElementById('group-invite-btn').style.display = canEdit ? 'block' : 'none';
                 renderGroupMembers(g, canManageAdmins);
                 openModal('group-info-modal');
             });
@@ -4716,7 +4942,9 @@
             if(!currentGroupData || !isGroupAdmin(currentGroupData, myId)) return;
             const wrap = document.getElementById('group-add-members-list');
             wrap.innerHTML = '';
+            const token = openGroupAddMembersModal.token = (openGroupAddMembersModal.token || 0) + 1;
             db.ref(`users/${myId}/chats`).once('value', chatSnap => {
+                if(token !== openGroupAddMembersModal.token) return;
                 const ids = Object.keys(chatSnap.val() || {}).filter(uid => !uid.startsWith('group_') && !isFavoritesChat(uid) && !(currentGroupData.members || {})[uid]);
                 if(!ids.length) {
                     wrap.innerHTML = `<div style="opacity:.7;padding:12px;">${langData[currentLang].no_users_available}</div>`;
@@ -4724,7 +4952,7 @@
                 }
                 ids.forEach(uid => {
                     fetchUserProfile(uid).then(user => {
-                        if(!user.exists) return;
+                        if(!user.exists || token !== openGroupAddMembersModal.token) return;
                         const row = document.createElement('div');
                         row.className = 'user-check-item';
                         row.style.justifyContent = 'space-between';
@@ -4767,6 +4995,7 @@
         function uploadGroupAvatar(inp) {
             if(!currentGroupData || !isGroupAdmin(currentGroupData, myId)) return;
             const f = inp.files?.[0];
+            inp.value = '';
             if(!f) return;
             const r = new FileReader();
             r.onload = e => {
@@ -4782,10 +5011,16 @@
 
         function renderGroupMembers(group, canManageAdmins = isGroupOwner(group, myId)) {
             const wrap = document.getElementById('group-members-list');
-            wrap.innerHTML = '';
+            const token = renderGroupMembers.token = (renderGroupMembers.token || 0) + 1;
             const ownerId = getGroupOwnerId(group);
-            Object.keys(group.members || {}).forEach(uid => {
-                fetchUserProfile(uid).then(profile => {
+            const rank = uid => uid === ownerId ? 0 : (isGroupAdmin(group, uid) ? 1 : 2);
+            const ids = Object.keys(group.members || {}).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+            Promise.all(ids.map(uid => fetchUserProfile(uid))).then(profiles => {
+              if(token !== renderGroupMembers.token) return;
+              wrap.innerHTML = '';
+              ids.forEach((uid, idx) => {
+                const profile = profiles[idx];
+                {
                     const user = profile.exists ? profile : { ...profile, nick: uid };
                     const row = document.createElement('div');
                     row.className = 'user-check-item';
@@ -4821,7 +5056,8 @@
                     }
                     if(actions.childElementCount) row.appendChild(actions);
                     wrap.appendChild(row);
-                });
+                }
+              });
             });
         }
 
@@ -4976,7 +5212,7 @@
                 const out = [];
                 snap.forEach(c => {
                     const v = c.val() || {};
-                    out.push({ id: c.key, nick: v.nick, name: v.name, avatar: v.avatar, bio: v.bio, isChannel: v.isChannel });
+                    out.push({ id: c.key, nick: v.nick, name: v.name, avatar: v.avatar, bio: v.bio, isChannel: v.isChannel, isMember: !!(v.members && v.members[myId]) });
                 });
                 cache.data = out; cache.at = Date.now(); cache.pending = null;
                 return out;
@@ -5010,7 +5246,10 @@
                     const sub = groupsOnly ? (item.isChannel ? langData[currentLang].channel_type : langData[currentLang].group_type) : (item.bio || t('open_profile'));
                     div.innerHTML = `<div class="search-avatar" style="${bgImageStyle(item.avatar)}">${item.avatar ? '' : (groupsOnly ? '#' : escapeHtml(initialOf(name)))}</div><div style="min-width:0;flex:1;"><div style="font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(name)}</div><div style="font-size:12px;opacity:.72;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(sub)}</div></div>`;
                     div.onclick = groupsOnly
-                        ? () => { closeModal('search-modal'); if(history.state?.view === 'modal') history.replaceState({view: 'chat-pending'}, '', ''); openChat(item.id); }
+                        ? () => {
+                            if(!item.isMember) { showToast(t('private_group')); return; }
+                            closeModal('search-modal'); if(history.state?.view === 'modal') history.replaceState({view: 'chat-pending'}, '', ''); openChat(item.id);
+                        }
                         : () => openUserPreview(item.id, item);
                     frag.appendChild(div);
                 });
@@ -5122,7 +5361,7 @@
             fetchUserProfile(uid).then(p => {
                 if(!p.exists) return;
                 knownUsers[uid] = { ...(knownUsers[uid] || {}), ...p };
-                if(cached?.nick) { if(previewUserId === uid) document.getElementById('preview-bio').innerText = p.bio || 'No bio'; }
+                if(cached?.nick) { if(previewUserId === uid) document.getElementById('preview-bio').innerText = p.bio || t('no_bio'); }
                 else openUserPreview(uid, p);
             });
         }
@@ -5134,8 +5373,8 @@
             const pic = document.getElementById('preview-avatar');
             applyAvatar(pic, u.avatar, u.nick || uid);
             document.getElementById('preview-nick').innerText = u.nick || uid;
-            document.getElementById('preview-bio').innerText = u.bio || 'No bio';
-            if(u.bio === undefined) fetchUserProfile(uid).then(p => { if(previewUserId === uid) document.getElementById('preview-bio').innerText = p.bio || 'No bio'; });
+            document.getElementById('preview-bio').innerText = u.bio || t('no_bio');
+            if(u.bio === undefined) fetchUserProfile(uid).then(p => { if(previewUserId === uid) document.getElementById('preview-bio').innerText = p.bio || t('no_bio'); });
             document.getElementById('gift-btn-preview').style.display = 'block';
             document.getElementById('chat-wallpaper-btn').style.display = (currentChatId && currentChatId === uid && !uid.startsWith('group_')) ? 'block' : 'none';
             bindAvatarInspectHandlers(pic, () => ({ name: u.nick || uid, avatar: u.avatar || '', fallback: initialOf(u.nick || uid) }));
@@ -5218,6 +5457,12 @@
             });
             db.ref(`users/${peerId}/incomingCall`).set(callId);
             bindCallSessionListener(callId);
+            clearTimeout(callRingTimer);
+            callRingTimer = setTimeout(() => {
+                if(currentCallSessionId !== callId || callActive) return;
+                showToast(t('no_answer'));
+                endCall();
+            }, 45000);
         }
 
         function openIncomingCallUI(callId, session) {
@@ -5230,6 +5475,8 @@
             navigator.vibrate?.([300, 200, 300, 200, 300]);
             showLocalNotification(session.callerNick || session.caller, t('incoming_call'), session.caller);
             bindCallSessionListener(callId);
+            clearTimeout(callRingTimer);
+            callRingTimer = setTimeout(() => { if(currentCallSessionId === callId && !callActive) endCallUI(true, true); }, 50000);
         }
 
         function handleIncomingCall(call) {
@@ -5244,6 +5491,7 @@
             if(!currentCallSessionId) return;
             try { await ensureLocalStream(); } catch(e) { showToast('Camera/mic unavailable'); declineCall(); return; }
             navigator.vibrate?.(0);
+            clearTimeout(callRingTimer);
             document.getElementById('incoming-actions').style.display='none';
             document.getElementById('active-actions').style.display='flex';
             updateCallStatusText(t('connecting'));
@@ -5274,6 +5522,7 @@
                 v.playsInline = true;
                 document.getElementById('remote-video-container').innerHTML = '';
                 document.getElementById('remote-video-container').appendChild(v);
+                v.play?.().catch(() => {});
             });
             call.on('close', () => endCallUI(true));
             call.on('error', () => endCallUI(true));
@@ -5290,7 +5539,13 @@
                 }
                 if(session.status === 'accepted' && currentCallMeta?.direction === 'outgoing' && !activeCall) {
                     updateCallStatusText(t('connecting'));
+                    clearTimeout(callRingTimer);
+                    callRingTimer = setTimeout(() => { if(currentCallSessionId === callId && !callActive) endCall(); }, 30000);
                     startPeerDial();
+                }
+                if(session.status === 'busy') {
+                    showToast(t('user_busy'));
+                    endCallUI(true, true);
                 }
                 if(session.status === 'rejected') {
                     showToast(t('call_rejected'));
@@ -5304,10 +5559,13 @@
 
         async function ensureLocalStream() {
             if(localStream) return localStream;
-            const stream = await navigator.mediaDevices.getUserMedia({
-                video: { facingMode: currentCameraFacing },
-                audio: true
-            });
+            let stream;
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: currentCameraFacing }, audio: true });
+            } catch(e) {
+                // No camera (or camera denied): fall back to an audio-only call
+                stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            }
             localStream = stream;
             isMicOn = true;
             isCamOn = false;
@@ -5364,20 +5622,25 @@
         }
 
         function declineCall() {
-            if(activeConn) activeConn.send({ type: 'reject' });
+            connSend({ type: 'reject' });
             if(currentCallSessionId) db.ref(`callSessions/${currentCallSessionId}`).update({ status: 'rejected', endedAt: firebase.database.ServerValue.TIMESTAMP });
             if(activeCall) { activeCall.close(); activeCall=null; }
             endCallUI(true, true);
         }
 
         function endCall() {
-            if(activeConn) activeConn.send({ type: 'hangup' });
+            connSend({ type: 'hangup' });
             if(currentCallSessionId) db.ref(`callSessions/${currentCallSessionId}`).update({ status: 'ended', endedAt: firebase.database.ServerValue.TIMESTAMP });
             if(activeCall) activeCall.close();
             endCallUI(false, true);
         }
 
+        function connSend(data) {
+            try { if(activeConn && activeConn.open !== false) activeConn.send(data); } catch(e) {}
+        }
+
         function endCallUI(remoteHangup, cleanupSession=false) {
+            clearTimeout(callRingTimer);
             const duration = stopTimer();
             const peerId = currentCallMeta?.peerId;
             const direction = currentCallMeta?.direction;
@@ -5424,7 +5687,7 @@
             if(audioTrack) audioTrack.enabled = isMicOn;
             updateCallButtons();
             document.getElementById('btn-mic').innerHTML = isMicOn ? '<i class="fas fa-microphone"></i>' : '<i class="fas fa-microphone-slash"></i>';
-            if(activeConn) activeConn.send({ type: 'mic-toggle', value: isMicOn });
+            connSend({ type: 'mic-toggle', value: isMicOn });
         }
 
         function toggleCam() {
@@ -5508,11 +5771,13 @@
                 const sx = Math.floor((img.width - side)/2);
                 const sy = Math.floor((img.height - side)/2);
                 const c = document.createElement('canvas');
-                c.width = 700; c.height = 700;
+                // 512px is plenty for an avatar and keeps every chat-list subscription light
+                c.width = 512; c.height = 512;
                 const ctx = c.getContext('2d');
-                ctx.drawImage(img, sx, sy, side, side, 0, 0, 700, 700);
-                done(c.toDataURL('image/jpeg', 0.9));
+                ctx.drawImage(img, sx, sy, side, side, 0, 0, 512, 512);
+                done(c.toDataURL('image/jpeg', 0.86));
             };
+            img.onerror = () => showToast('Image error');
             img.src = src;
         }
 

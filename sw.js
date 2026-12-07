@@ -1,4 +1,4 @@
-const CACHE = 'sladkiy-shell-v3.7';
+const CACHE = 'sladkiy-shell-v3.7.1';
 const SHELL = ['./', './index.html', './candy.svg', './manifest.webmanifest'];
 const CDN_HOSTS = ['cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com', 'unpkg.com'];
 
