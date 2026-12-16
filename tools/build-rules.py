@@ -127,6 +127,24 @@ rules = {
             "$o": {".validate": False},
         }
     },
+    # "Log in from another device": a new device asks, a device already in the account approves
+    # by writing a one-time link token into the request (the session rule accepts that token)
+    "loginRequests": {
+        "$id": {
+            ".read": is_me("$id"),
+            "$req": {
+                ".read": "auth != null && auth.uid == $req",
+                ".write": (f"auth != null && $id.matches({ID_RE}) && ("
+                           f"(auth.uid == $req && (!newData.exists() || (!newData.child('token').exists() && newData.child('at').val() == now"
+                           f" && newData.parent().parent().parent().child('loginThrottle').child($id).child('at').val() == now)))"
+                           f" || {is_me('$id')})"),
+                ".validate": "newData.child('at').isNumber() && newData.child('device').isString() && newData.child('device').val().length <= 80",
+                "token": {".validate": "newData.isString() && newData.val().matches(/^[a-z0-9]{16,48}$/)"},
+                "at": {}, "device": {},
+                "$o": {".validate": False},
+            }
+        }
+    },
     "linkTokens": {
         "$id": {
             "$token": {

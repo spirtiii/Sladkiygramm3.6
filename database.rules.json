@@ -53,6 +53,24 @@
         }
       }
     },
+    "loginRequests": {
+      "$id": {
+        ".read": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && root.child('sessions').child(auth.uid).child('id').val() == $id)",
+        "$req": {
+          ".read": "auth != null && auth.uid == $req",
+          ".write": "auth != null && $id.matches(/^[a-z0-9]{1,32}$/) && ((auth.uid == $req && (!newData.exists() || (!newData.child('token').exists() && newData.child('at').val() == now && newData.parent().parent().parent().child('loginThrottle').child($id).child('at').val() == now))) || ((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && root.child('sessions').child(auth.uid).child('id').val() == $id))",
+          ".validate": "newData.child('at').isNumber() && newData.child('device').isString() && newData.child('device').val().length <= 80",
+          "token": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9]{16,48}$/)"
+          },
+          "at": {},
+          "device": {},
+          "$o": {
+            ".validate": false
+          }
+        }
+      }
+    },
     "linkTokens": {
       "$id": {
         "$token": {

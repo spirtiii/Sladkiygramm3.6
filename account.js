@@ -225,29 +225,6 @@
         });
     }
 
-    /* One-time dialog urging the user to save the recovery key — only for a brand-new account */
-    async function offerRecoveryOnce() {
-        if (window.sgJustCreated !== myId) return;   // existing accounts see the key in Profile instead
-        window.sgJustCreated = null;
-        const flag = 'sladkiy_rk_ack_' + myId;
-        if (localStorage.getItem(flag)) return;
-        const key = await window.sgEnsureRecovery();
-        if (!key) return;
-        const m = dialog('ac-rec-save',
-            '<h3><i class="fas fa-life-ring"></i> ' + esc(tr('rec_save_title')) + '</h3>' +
-            '<p class="ac-hint">' + esc(tr('rec_save_hint')) + '</p>' +
-            '<div class="ac-rec-value big" id="ac-rec-save-val">' + esc(key) + '</div>' +
-            '<div class="ac-row"><button class="btn btn-tonal" data-act="copy"><i class="fas fa-copy"></i> ' + esc(tr('rec_copy')) + '</button>' +
-            '<button class="btn" data-act="ok">' + esc(tr('rec_saved_btn')) + '</button></div>');
-        m.querySelector('[data-act="copy"]').onclick = async () => {
-            try { await navigator.clipboard.writeText(key); } catch (e) {
-                const ta = document.createElement('textarea'); ta.value = key; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove();
-            }
-            showToast(tr('rec_copied'));
-        };
-        m.querySelector('[data-act="ok"]').onclick = () => { try { localStorage.setItem(flag, '1'); } catch (e) {} closeModal(m); };
-    }
-
     /* ---------- App admin ---------- */
     let amAdmin = false;
     const adminCache = {};
@@ -374,8 +351,8 @@
         addCodeButton();
         addRecoveryBox();
         isAppAdmin(myId).then(v => { amAdmin = v; if (v) buildAdminCard(); }).catch(() => {});
-        // After everything is set up, nudge the user once to save the recovery key
-        setTimeout(() => { if (!document.getElementById('whats-new-modal') || getComputedStyle(document.getElementById('whats-new-modal')).display === 'none') offerRecoveryOnce().catch(() => {}); }, 2600);
+        // Devices already in the account confirm sign-ins from new devices (no code needed)
+        setTimeout(() => { try { window.sgWatchLoginRequests && sgWatchLoginRequests(); } catch (e) {} }, 1200);
         return r;
     };
     window.SGAccount = { changeNick, lookup, isAdmin: () => amAdmin, openCodeEditor };
