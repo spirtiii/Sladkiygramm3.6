@@ -252,3 +252,28 @@ body.style-material .day-sep { background: var(--md-surface-container-highest) !
 .gc-pill { opacity: 0; visibility: hidden; transform: translate(-50%, 140px); transition: transform .38s var(--sg-spring), opacity .2s, visibility .38s; }
 .gc-pill.show { opacity: 1; visibility: visible; }
 .archive-tab.archive-empty { display: none; }
+
+/* ---------- Google sign-in (3.9) ---------- */
+.g-auth { margin-top: 14px; }
+.g-or { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-sec); margin: 4px 0 12px; text-transform: uppercase; letter-spacing: 1px; }
+.g-or::before, .g-or::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: .3; }
+.g-btn { display: flex !important; align-items: center; justify-content: center; gap: 10px; }
+#g-login-btn { background: #fff; color: #1f1f1f; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+#g-login-btn:hover { box-shadow: 0 2px 8px rgba(0,0,0,.22); }
+.g-logo { width: 20px; height: 20px; flex-shrink: 0; }
+.g-btn.loading { opacity: .65; pointer-events: none; }
+.g-btn.loading .g-logo { animation: g-spin .9s linear infinite; }
+@keyframes g-spin { to { transform: rotate(360deg); } }
+.g-note { font-size: 13px; line-height: 1.45; color: var(--text-sec); margin: 12px 0 0; padding: 10px 12px; border-radius: 14px; background: rgba(127,127,127,.12); animation: g-note-in .3s ease both; }
+@keyframes g-note-in { from { opacity: 0; transform: translateY(-6px); } }
+.g-account { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.g-account-email { font-weight: 700; font-size: 15px; word-break: break-all; }
+.g-account-email.muted { opacity: .6; font-weight: 600; }
+.g-account-sub { font-size: 12px; opacity: .65; margin-top: 2px; }
+.g-actions { display: flex; gap: 10px; }
+.g-actions .btn { flex: 1; padding: 10px 12px; font-size: 14px; margin: 0; }
+.g-actions .g-unlink { background: transparent !important; color: #ff5a6e !important; border: 1.5px solid rgba(255,90,110,.6); box-shadow: none; }
+#g-settings-card.linked h3 i { color: #34a853; }
+body.style-material .g-note { background: var(--md-surface-container-high, rgba(127,127,127,.12)); }
+body.style-material #g-login-btn { background: var(--md-surface-container-lowest, #fff); color: var(--md-on-surface, #1f1f1f); border: 1px solid var(--md-outline-variant, rgba(0,0,0,.15)); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .g-note, .g-btn.loading .g-logo { animation: none; } }
