@@ -26,6 +26,12 @@
         ".write": true
       }
     },
+    "loginRequests": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
     "linkTokens": {
       "$x": {
         ".read": true,
