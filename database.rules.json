@@ -1,0 +1,67 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "users": {
+      "$uid": {
+        ".read": true,
+        ".write": "$uid.matches(/^[a-z0-9]{1,32}$/)",
+        "google": {
+          ".validate": "!newData.exists() || (auth != null && newData.child('uid').val() == auth.uid)"
+        }
+      }
+    },
+
+    "userIndex": {
+      ".read": true,
+      "$uid": {
+        ".write": "$uid.matches(/^[a-z0-9]{1,32}$/)",
+        ".validate": "newData.child('nick').isString() && newData.child('nick').val().length <= 40",
+        "nick": { ".validate": "newData.isString()" },
+        "bio": { ".validate": "newData.isString() && newData.val().length <= 100" },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "googleLinks": {
+      "$googleUid": {
+        ".read": true,
+        ".write": "(auth != null && auth.uid == $googleUid) || !newData.exists()",
+        ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9]{1,32}$/)"
+      }
+    },
+
+    "messages": {
+      "$chatId": {
+        ".read": true,
+        ".write": true,
+        ".indexOn": ["from"]
+      }
+    },
+
+    "groups": {
+      ".read": true,
+      "$gid": { ".write": true }
+    },
+
+    "stories": {
+      "$uid": {
+        ".read": true,
+        ".write": true,
+        ".indexOn": ["at"]
+      }
+    },
+    "storyViews": { "$uid": { ".read": true, ".write": true } },
+
+    "callSessions": { "$id": { ".read": true, ".write": true } },
+    "groupCalls": { "$gid": { ".read": true, ".write": true } },
+    "groupCallRooms": { "$gid": { ".read": true, ".write": true } },
+    "groupTyping": { "$gid": { ".read": true, ".write": true } },
+    "chatWallpapers": { "$cid": { ".read": true, ".write": true } },
+    "chatSettings": { "$cid": { ".read": true, ".write": true } },
+    "pins": { "$cid": { ".read": true, ".write": true } },
+    "blocks": { "$uid": { ".read": true, ".write": true } },
+    "reports": { "$uid": { ".read": true, ".write": true } }
+  }
+}
