@@ -324,3 +324,17 @@ body.style-material .inv-card, body.style-material .inv-banner { background: var
 body.style-material .ac-nick-field { background: var(--md-surface-container-highest); border-color: var(--md-outline-variant); }
 body.style-material .ac-nick-field:focus-within { border-color: var(--md-primary); }
 body.style-material .ad-result { background: var(--md-surface-container-high); }
+
+/* ---------- 3.9.3: recovery key ---------- */
+.ac-rec-box { margin-top: 14px; text-align: center; }
+.ac-rec-label { font-size: 12px; opacity: .7; text-transform: uppercase; letter-spacing: 1px; display: flex; gap: 6px; align-items: center; justify-content: center; }
+.ac-rec-label i { color: #6cf; }
+.ac-rec-value { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 18px; font-weight: 700; letter-spacing: 2px; margin: 8px 0 4px; cursor: pointer; word-break: break-all; }
+.ac-rec-value.blurred { filter: blur(7px); }
+.ac-rec-value.big { font-size: 22px; background: rgba(0,0,0,.2); border-radius: 12px; padding: 12px; margin: 14px 0; filter: none; }
+.ac-rec-hint { font-size: 11px; opacity: .6; line-height: 1.4; margin-bottom: 8px; }
+.rec-key-input { width: 100%; text-align: center; font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: 3px; text-transform: uppercase; font-size: 17px; margin-bottom: 12px; }
+.rec-desc { font-size: 13px; opacity: .8; margin-bottom: 16px; line-height: 1.45; }
+.rec-or { display: flex; align-items: center; gap: 10px; margin: 14px 0; opacity: .5; font-size: 12px; }
+.rec-or::before, .rec-or::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: .3; }
+body.style-material .ac-rec-value.big { background: var(--md-surface-container-highest); }

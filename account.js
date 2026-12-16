@@ -193,6 +193,61 @@
         box.appendChild(btn);
     }
 
+    /* ---------- Recovery key (for "Forgot code" without Google) ---------- */
+    function addRecoveryBox() {
+        const anchor = document.getElementById('my-secret-code')?.closest('.secret-box');
+        if (!anchor || document.getElementById('ac-rec-box')) return;
+        const box = document.createElement('div');
+        box.className = 'secret-box ac-rec-box';
+        box.id = 'ac-rec-box';
+        box.innerHTML =
+            '<div class="ac-rec-label"><i class="fas fa-life-ring"></i> <span data-key="rec_box_title">' + esc(tr('rec_box_title')) + '</span></div>' +
+            '<div id="ac-rec-value" class="ac-rec-value blurred">••••-••••-••••-••••</div>' +
+            '<div class="ac-rec-hint" data-key="rec_box_hint">' + esc(tr('rec_box_hint')) + '</div>' +
+            '<div class="ac-row"><button type="button" class="btn btn-tonal ac-rec-show"></button></div>';
+        anchor.after(box);
+        const val = box.querySelector('#ac-rec-value');
+        const copyBtn = box.querySelector('.ac-rec-show');
+        copyBtn.innerHTML = '<i class="fas fa-copy"></i> <span data-key="rec_copy">' + esc(tr('rec_copy')) + '</span>';
+        let loaded = null;
+        const reveal = async () => {
+            if (!loaded) { val.textContent = '…'; loaded = await window.sgEnsureRecovery(); }
+            if (loaded) { val.textContent = loaded; val.classList.remove('blurred'); }
+        };
+        val.addEventListener('click', () => { if (val.classList.contains('blurred')) reveal(); else val.classList.add('blurred'); });
+        copyBtn.addEventListener('click', async () => {
+            if (!loaded) loaded = await window.sgEnsureRecovery();
+            if (!loaded) return;
+            val.textContent = loaded; val.classList.remove('blurred');
+            try { await navigator.clipboard.writeText(loaded); }
+            catch (e) { const ta = document.createElement('textarea'); ta.value = loaded; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
+            showToast(tr('rec_copied'));
+        });
+    }
+
+    /* One-time dialog urging the user to save the recovery key — only for a brand-new account */
+    async function offerRecoveryOnce() {
+        if (window.sgJustCreated !== myId) return;   // existing accounts see the key in Profile instead
+        window.sgJustCreated = null;
+        const flag = 'sladkiy_rk_ack_' + myId;
+        if (localStorage.getItem(flag)) return;
+        const key = await window.sgEnsureRecovery();
+        if (!key) return;
+        const m = dialog('ac-rec-save',
+            '<h3><i class="fas fa-life-ring"></i> ' + esc(tr('rec_save_title')) + '</h3>' +
+            '<p class="ac-hint">' + esc(tr('rec_save_hint')) + '</p>' +
+            '<div class="ac-rec-value big" id="ac-rec-save-val">' + esc(key) + '</div>' +
+            '<div class="ac-row"><button class="btn btn-tonal" data-act="copy"><i class="fas fa-copy"></i> ' + esc(tr('rec_copy')) + '</button>' +
+            '<button class="btn" data-act="ok">' + esc(tr('rec_saved_btn')) + '</button></div>');
+        m.querySelector('[data-act="copy"]').onclick = async () => {
+            try { await navigator.clipboard.writeText(key); } catch (e) {
+                const ta = document.createElement('textarea'); ta.value = key; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove();
+            }
+            showToast(tr('rec_copied'));
+        };
+        m.querySelector('[data-act="ok"]').onclick = () => { try { localStorage.setItem(flag, '1'); } catch (e) {} closeModal(m); };
+    }
+
     /* ---------- App admin ---------- */
     let amAdmin = false;
     const adminCache = {};
@@ -317,8 +372,11 @@
     window.startApp = function () {
         const r = origStart.apply(this, arguments);
         addCodeButton();
+        addRecoveryBox();
         isAppAdmin(myId).then(v => { amAdmin = v; if (v) buildAdminCard(); }).catch(() => {});
+        // After everything is set up, nudge the user once to save the recovery key
+        setTimeout(() => { if (!document.getElementById('whats-new-modal') || getComputedStyle(document.getElementById('whats-new-modal')).display === 'none') offerRecoveryOnce().catch(() => {}); }, 2600);
         return r;
     };
-    window.SGAccount = { changeNick, lookup, isAdmin: () => amAdmin };
+    window.SGAccount = { changeNick, lookup, isAdmin: () => amAdmin, openCodeEditor };
 })();

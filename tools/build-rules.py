@@ -43,6 +43,10 @@ CODE_OK = (f"(root.child('loginTry').child({SID}).child('by').val() == auth.uid"
            f" && (root.child('secrets').child({SID}).child('code').val() == root.child('loginTry').child({SID}).child('code').val()"
            f" || (!root.child('secrets').child({SID}).exists()"
            f" && root.child('users').child({SID}).child('loginCode').val() == root.child('loginTry').child({SID}).child('code').val())))")
+RECOVERY_OK = (f"(root.child('loginTry').child({SID}).child('by').val() == auth.uid"
+               f" && root.child('loginThrottle').child({SID}).child('at').val() > now - 60000"
+               f" && root.child('secrets').child({SID}).child('recovery').isString()"
+               f" && root.child('secrets').child({SID}).child('recovery').val() == root.child('loginTry').child({SID}).child('key').val())")
 NEW_ACCOUNT = (f"(!root.child('secrets').child({SID}).exists()"
                f" && (!root.child('nickOwners').child({SID}).exists() || root.child('nickOwners').child({SID}).val() == {SID})"
                f" && !root.child('users').child({SID}).child('loginCode').exists()"
@@ -86,7 +90,7 @@ rules = {
     "sessions": {
         "$authUid": {
             ".read": "auth != null && auth.uid == $authUid",
-            ".write": (f"auth != null && ((auth.uid == $authUid && newData.exists() && ({CODE_OK} || {NEW_ACCOUNT} || {LINK_OK}))"
+            ".write": (f"auth != null && ((auth.uid == $authUid && newData.exists() && ({CODE_OK} || {RECOVERY_OK} || {NEW_ACCOUNT} || {LINK_OK}))"
                        f" || (!newData.exists() && (auth.uid == $authUid || data.child('id').val() == {ME})))"),
             ".validate": f"newData.child('id').isString() && newData.child('id').val().matches({ID_RE}) && !newData.child('id').val().matches({RESERVED})",
         }
@@ -101,6 +105,7 @@ rules = {
                        f" && newData.parent().parent().child('sessions').child(auth.uid).child('id').val() == $id))"),
             ".validate": "newData.hasChildren(['code'])",
             "code": {".validate": "newData.isString() && newData.val().matches(/^[0-9]{4,8}$/)"},
+            "recovery": {".validate": "newData.isString() && newData.val().matches(/^[A-Z0-9-]{8,48}$/)"},
             "$other": {".validate": False},
         }
     },
@@ -115,7 +120,11 @@ rules = {
         "$id": {
             ".read": False,
             ".write": "auth != null && newData.child('by').val() == auth.uid && newData.parent().parent().child('loginThrottle').child($id).child('at').val() == now",
-            ".validate": "newData.child('code').isString() && newData.child('code').val().matches(/^[0-9]{1,8}$/)",
+            ".validate": "newData.hasChild('by') && (newData.hasChild('code') || newData.hasChild('key'))",
+            "by": {".validate": "newData.val() == auth.uid"},
+            "code": {".validate": "newData.isString() && newData.val().matches(/^[0-9]{1,8}$/)"},
+            "key": {".validate": "newData.isString() && newData.val().matches(/^[A-Z0-9-]{8,48}$/)"},
+            "$o": {".validate": False},
         }
     },
     "linkTokens": {

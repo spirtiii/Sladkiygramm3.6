@@ -5,7 +5,7 @@
     "sessions": {
       "$authUid": {
         ".read": "auth != null && auth.uid == $authUid",
-        ".write": "auth != null && ((auth.uid == $authUid && newData.exists() && ((root.child('loginTry').child(newData.child('id').val()).child('by').val() == auth.uid && root.child('loginThrottle').child(newData.child('id').val()).child('at').val() > now - 60000 && (root.child('secrets').child(newData.child('id').val()).child('code').val() == root.child('loginTry').child(newData.child('id').val()).child('code').val() || (!root.child('secrets').child(newData.child('id').val()).exists() && root.child('users').child(newData.child('id').val()).child('loginCode').val() == root.child('loginTry').child(newData.child('id').val()).child('code').val()))) || (!root.child('secrets').child(newData.child('id').val()).exists() && (!root.child('nickOwners').child(newData.child('id').val()).exists() || root.child('nickOwners').child(newData.child('id').val()).val() == newData.child('id').val()) && !root.child('users').child(newData.child('id').val()).child('loginCode').exists() && newData.parent().parent().child('secrets').child(newData.child('id').val()).child('code').exists()) || (newData.child('link').isString() && root.child('linkTokens').child(newData.child('id').val()).child(newData.child('link').val()).child('at').val() > now - 600000))) || (!newData.exists() && (auth.uid == $authUid || data.child('id').val() == root.child('sessions').child(auth.uid).child('id').val())))",
+        ".write": "auth != null && ((auth.uid == $authUid && newData.exists() && ((root.child('loginTry').child(newData.child('id').val()).child('by').val() == auth.uid && root.child('loginThrottle').child(newData.child('id').val()).child('at').val() > now - 60000 && (root.child('secrets').child(newData.child('id').val()).child('code').val() == root.child('loginTry').child(newData.child('id').val()).child('code').val() || (!root.child('secrets').child(newData.child('id').val()).exists() && root.child('users').child(newData.child('id').val()).child('loginCode').val() == root.child('loginTry').child(newData.child('id').val()).child('code').val()))) || (root.child('loginTry').child(newData.child('id').val()).child('by').val() == auth.uid && root.child('loginThrottle').child(newData.child('id').val()).child('at').val() > now - 60000 && root.child('secrets').child(newData.child('id').val()).child('recovery').isString() && root.child('secrets').child(newData.child('id').val()).child('recovery').val() == root.child('loginTry').child(newData.child('id').val()).child('key').val()) || (!root.child('secrets').child(newData.child('id').val()).exists() && (!root.child('nickOwners').child(newData.child('id').val()).exists() || root.child('nickOwners').child(newData.child('id').val()).val() == newData.child('id').val()) && !root.child('users').child(newData.child('id').val()).child('loginCode').exists() && newData.parent().parent().child('secrets').child(newData.child('id').val()).child('code').exists()) || (newData.child('link').isString() && root.child('linkTokens').child(newData.child('id').val()).child(newData.child('link').val()).child('at').val() > now - 600000))) || (!newData.exists() && (auth.uid == $authUid || data.child('id').val() == root.child('sessions').child(auth.uid).child('id').val())))",
         ".validate": "newData.child('id').isString() && newData.child('id').val().matches(/^[a-z0-9]{1,32}$/) && !newData.child('id').val().matches(/^(null|undefined|true|false|group|favorites)$/)"
       }
     },
@@ -16,6 +16,9 @@
         ".validate": "newData.hasChildren(['code'])",
         "code": {
           ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4,8}$/)"
+        },
+        "recovery": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Z0-9-]{8,48}$/)"
         },
         "$other": {
           ".validate": false
@@ -35,7 +38,19 @@
       "$id": {
         ".read": false,
         ".write": "auth != null && newData.child('by').val() == auth.uid && newData.parent().parent().child('loginThrottle').child($id).child('at').val() == now",
-        ".validate": "newData.child('code').isString() && newData.child('code').val().matches(/^[0-9]{1,8}$/)"
+        ".validate": "newData.hasChild('by') && (newData.hasChild('code') || newData.hasChild('key'))",
+        "by": {
+          ".validate": "newData.val() == auth.uid"
+        },
+        "code": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{1,8}$/)"
+        },
+        "key": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Z0-9-]{8,48}$/)"
+        },
+        "$o": {
+          ".validate": false
+        }
       }
     },
     "linkTokens": {
