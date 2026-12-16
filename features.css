@@ -277,3 +277,17 @@ body.style-material .day-sep { background: var(--md-surface-container-highest) !
 body.style-material .g-note { background: var(--md-surface-container-high, rgba(127,127,127,.12)); }
 body.style-material #g-login-btn { background: var(--md-surface-container-lowest, #fff); color: var(--md-on-surface, #1f1f1f); border: 1px solid var(--md-outline-variant, rgba(0,0,0,.15)); box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .g-note, .g-btn.loading .g-logo { animation: none; } }
+
+/* ---------- Invite friends ---------- */
+.inv-card { display: flex; gap: 14px; align-items: flex-start; background: linear-gradient(135deg, rgba(255,111,166,.22), rgba(255,184,107,.18)) !important; }
+.inv-emoji { font-size: 34px; line-height: 1; animation: inv-bob 3s ease-in-out infinite; }
+@keyframes inv-bob { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-4px) rotate(6deg); } }
+.inv-body { flex: 1; min-width: 0; }
+.inv-body b { font-size: 16px; }
+.inv-body p { font-size: 13px; opacity: .75; margin: 4px 0 10px; line-height: 1.4; }
+.inv-btn { padding: 10px 14px !important; font-size: 14px !important; margin: 0 !important; }
+.inv-banner { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; margin-bottom: 14px; border-radius: 18px; text-align: left; background: linear-gradient(135deg, rgba(255,111,166,.28), rgba(255,184,107,.22)); animation: g-note-in .4s ease both; }
+.inv-banner b { font-size: 15px; }
+.inv-banner span { font-size: 13px; opacity: .8; }
+body.style-material .inv-card, body.style-material .inv-banner { background: var(--md-tertiary-container) !important; color: var(--md-on-tertiary-container); }
+@media (prefers-reduced-motion: reduce) { .inv-emoji, .inv-banner { animation: none; } }

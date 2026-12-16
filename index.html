@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
     <meta name="theme-color" content="#1a1530" id="meta-theme-color">
-    <title>Sladkiygramm — сладкий мессенджер: чаты, группы, звонки 🍬</title>
-    <meta name="description" content="Sladkiygramm — бесплатный быстрый веб-мессенджер без установки: личные чаты, группы и каналы, видеозвонки и групповые звонки, голосовые и видеосообщения, истории, стикеры, опросы и Material You. Работает в браузере на телефоне и компьютере.">
+    <title>Sladkiygramm 🍬 — бесплатный мессенджер прямо в браузере</title>
+    <meta name="description" content="🍬 Чаты, группы, видеозвонки, истории и стикеры — без установки и без номера телефона. Придумай ник и общайся за 5 секунд. Работает на телефоне и компьютере, бесплатно.">
     <meta name="keywords" content="Sladkiygramm, сладкий мессенджер, мессенджер, веб-мессенджер, чат онлайн, видеозвонки, групповой чат, messenger, web chat">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://spirtiii.github.io/Sladkiygramm3.6/">
@@ -26,13 +26,16 @@
     <meta name="twitter:title" content="Sladkiygramm — сладкий мессенджер 🍬">
     <meta name="twitter:description" content="Чаты, группы, видеозвонки, истории, стикеры и опросы прямо в браузере.">
     <meta name="twitter:image" content="https://spirtiii.github.io/Sladkiygramm3.6/og-image.jpg">
-    <link rel="apple-touch-icon" href="icon-512.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Sladkiygramm","alternateName":["Сладкийграмм","Sladkiy gramm"],"url":"https://spirtiii.github.io/Sladkiygramm3.6/","inLanguage":"ru"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sladkiygramm","alternateName":["Сладкийграмм","Sladkiy gramm"],"url":"https://spirtiii.github.io/Sladkiygramm3.6/","applicationCategory":"CommunicationApplication","operatingSystem":"Any (web browser)","inLanguage":["ru","en","de"],"image":"https://spirtiii.github.io/Sladkiygramm3.6/og-image.jpg","description":"Бесплатный веб-мессенджер: личные чаты, группы и каналы, видеозвонки и групповые звонки, голосовые сообщения, истории, стикеры и опросы.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Личные чаты и группы","Каналы","Видеозвонки и групповые звонки","Голосовые и видеосообщения","Истории на 24 часа","Стикеры и опросы","Отложенные и исчезающие сообщения","Material You"]}</script>
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="dns-prefetch" href="https://unpkg.com">
     <meta name="google-site-verification" content="googleec76ca18477776ff">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
     <link rel="icon" type="image/svg+xml" href="candy.svg">
     <link rel="manifest" href="manifest.webmanifest">
     <!-- ICONS & FONTS -->
@@ -3345,7 +3348,7 @@
             const openParam = new URLSearchParams(location.search).get('chat');
             if(openParam) {
                 history.replaceState(history.state, '', location.pathname);
-                setTimeout(() => openChat(openParam), 350);
+                if(openParam.toLowerCase() !== myId) setTimeout(() => openChat(openParam.toLowerCase()), 350);
             }
             if(localStorage.getItem('sladkiy_seen_version') !== APP_VERSION) {
                 localStorage.setItem('sladkiy_seen_version', APP_VERSION);
@@ -6012,5 +6015,6 @@
     </script>
     <script src="features.js?v=3.9"></script>
     <script src="google-auth.js?v=3.9"></script>
+    <script src="invite.js?v=3.9"></script>
 </body>
 </html>
