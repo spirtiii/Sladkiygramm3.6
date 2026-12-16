@@ -7,9 +7,14 @@ The rules are long and repetitive, so they are generated from the helpers below.
 import json, os
 
 ME = "root.child('sessions').child(auth.uid).child('id').val()"
-SIGNED = "(auth != null && root.child('sessions').child(auth.uid).child('id').isString())"
+# A signed-in account that is not banned by an app admin
+SIGNED = ("(auth != null && root.child('sessions').child(auth.uid).child('id').isString()"
+          " && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists())")
 ID_RE = "/^[a-z0-9]{1,32}$/"
 RESERVED = "/^(null|undefined|true|false|group|favorites)$/"
+
+
+OWNER_ADMIN = "bot1"
 
 
 def is_me(x):
@@ -39,10 +44,16 @@ CODE_OK = (f"(root.child('loginTry').child({SID}).child('by').val() == auth.uid"
            f" || (!root.child('secrets').child({SID}).exists()"
            f" && root.child('users').child({SID}).child('loginCode').val() == root.child('loginTry').child({SID}).child('code').val())))")
 NEW_ACCOUNT = (f"(!root.child('secrets').child({SID}).exists()"
+               f" && (!root.child('nickOwners').child({SID}).exists() || root.child('nickOwners').child({SID}).val() == {SID})"
                f" && !root.child('users').child({SID}).child('loginCode').exists()"
                f" && newData.parent().parent().child('secrets').child({SID}).child('code').exists())")
 LINK_OK = (f"(newData.child('link').isString()"
            f" && root.child('linkTokens').child({SID}).child(newData.child('link').val()).child('at').val() > now - 600000)")
+
+ADMIN = f"({SIGNED} && ({ME} == '{OWNER_ADMIN}' || root.child('appAdmins').child({ME}).val() == true))"
+# A nickname nobody uses as an account id
+FREE_NICK = ("(!root.child('users').child($n).child('nick').exists() && !root.child('secrets').child($n).exists()"
+             " && !root.child('users').child($n).child('loginCode').exists())")
 
 T = "data.child('at').val()"
 N = "data.child('n').val()"
@@ -141,6 +152,30 @@ rules = {
         }
     },
 
+    # Changed nicknames: nickOwners/<new nick in lower case> = account id, so the new nick logs in
+    "nickOwners": {
+        "$n": {
+            ".read": "auth != null",
+            ".write": (f"{SIGNED} && $n.matches({ID_RE}) && !$n.matches({RESERVED}) && ("
+                       f"(newData.val() == {ME} && (!data.exists() || data.val() == {ME}) && ($n == {ME} || {FREE_NICK}))"
+                       f" || (!newData.exists() && data.val() == {ME}))"),
+        }
+    },
+
+    # App admins (bot1 always is one) and accounts they banned
+    "appAdmins": {
+        ".read": "auth != null",
+        # only bot1 appoints admins
+        "$uid": {".write": f"{SIGNED} && {ME} == '{OWNER_ADMIN}' && $uid != '{OWNER_ADMIN}'", ".validate": "newData.val() == true"},
+    },
+    "bans": {
+        "$uid": {
+            ".read": "auth != null",
+            ".write": f"{ADMIN} && $uid != '{OWNER_ADMIN}' && $uid != {ME}",
+            ".validate": "newData.child('at').val() == now && newData.child('by').val() == " + ME,
+        }
+    },
+
     # Public directory for search: nickname and bio only
     "userIndex": {
         ".read": "auth != null",
@@ -203,6 +238,7 @@ rules = {
     # 5 reports from different users block an account
     "reports": {
         "$target": {
+            ".write": ADMIN,  # an admin can clear reports
             "count": {
                 ".read": "auth != null",
                 ".write": (f"{SIGNED} && newData.val() == (data.exists() ? data.val() : 0) + 1"
@@ -231,6 +267,8 @@ print('written', os.path.normpath(out))
 # Publish these first so already logged-in devices move to secure sessions without
 # typing their code, then publish database.rules.json after a few days.
 open_rules = {".read": False, ".write": False}
+# Admin powers need a real session even during the transition
+STRICT_DURING_MIGRATION = {'appAdmins', 'bans'}
 for key, node in rules.items():
     if key.startswith('.'):
         continue
@@ -238,6 +276,9 @@ for key, node in rules.items():
     for k, v in node.items():
         if k.startswith('$') and isinstance(v, dict) and '.indexOn' in v:
             child['.indexOn'] = v['.indexOn']
+    if key in STRICT_DURING_MIGRATION:
+        open_rules[key] = node
+        continue
     entry = {"$x": child}
     if key == 'userIndex':
         entry['.read'] = True

@@ -1,5 +1,5 @@
-const CACHE = 'sladkiy-shell-v3.9.1';
-const SHELL = ['./', './index.html', './session.js?v=3.9.1', './features.js?v=3.9.1', './features.css?v=3.9.1', './google-auth.js?v=3.9.1', './invite.js?v=3.9.1', './candy.svg', './manifest.webmanifest'];
+const CACHE = 'sladkiy-shell-v3.9.2';
+const SHELL = ['./', './index.html', './session.js?v=3.9.2', './features.js?v=3.9.2', './features.css?v=3.9.2', './google-auth.js?v=3.9.2', './invite.js?v=3.9.2', './account.js?v=3.9.2', './candy.svg', './manifest.webmanifest'];
 const CDN_HOSTS = ['cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com', 'unpkg.com'];
 
 self.addEventListener('install', event => {

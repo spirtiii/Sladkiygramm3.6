@@ -94,7 +94,14 @@
         return v || null;
     }
 
+    /* Who owns a nickname: an account renamed to it (nickOwners), else the account with that id. */
+    async function resolveNick(id) {
+        const owner = await readOrNull(`nickOwners/${id}`);
+        return (typeof owner === 'string' && /^[a-z0-9]{1,32}$/.test(owner)) ? owner : id;
+    }
+
     async function createAccount(uid, id, extra) {
+        if (await resolveNick(id) !== id) throw new Error('nick-taken');
         const code = randomCode();
         await db.ref().update({
             [`secrets/${id}`]: { code },
@@ -184,11 +191,13 @@
             input.animate?.([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 300 });
             return showToast(currentLang === 'ru' ? 'Только английские буквы и цифры!' : (currentLang === 'de' ? 'Nur englische Buchstaben und Zahlen!' : 'English letters & numbers only!'));
         }
-        const id = nick.toLowerCase();
-        if (RESERVED.test(id)) return showToast(tr('sec_reserved'));
+        const typed = nick.toLowerCase();
+        if (RESERVED.test(typed)) return showToast(tr('sec_reserved'));
         setAuthBusy(true);
         try {
             const uid = await ensureAuth();
+            // A changed nickname logs into the same account
+            const id = await resolveNick(typed);
             if (!uid) return legacyAuthFlow(id, '$' + nick);
             syncServerTime();
             if (await sessionAccount(uid) === id) return enterAccount(id, '$' + nick);
@@ -209,7 +218,7 @@
     window.verifyLoginCode = async function () {
         if (!pendingLogin) return;
         const entered = Array.from(document.querySelectorAll('.code-digit')).map(i => i.value).join('');
-        if (!/^[0-9]{4}$/.test(entered)) { shakeCode(); return; }
+        if (!/^[0-9]{4,8}$/.test(entered)) { shakeCode(); return; }
         setAuthBusy(true);
         try {
             const uid = await ensureAuth();
@@ -275,6 +284,21 @@
         return token;
     };
 
+    /* Custom access code (4–8 digits). */
+    window.sgChangeCode = async function (code) {
+        code = String(code);
+        if (!/^[0-9]{4,8}$/.test(code)) throw new Error('format');
+        const uid = await ensureAuth();
+        if (uid && await sessionAccount(uid) === myId) {
+            await db.ref(`secrets/${myId}`).set({ code });
+            db.ref(`users/${myId}/loginCode`).remove().catch(() => {});
+        } else {
+            // Firebase Auth not enabled yet: the old place for the code
+            await db.ref(`users/${myId}/loginCode`).set(code);
+        }
+        return code;
+    };
+    window.sgResolveNick = resolveNick;
     window.sgEnsureAuth = ensureAuth;
     window.sgAuthUid = () => { const a = authApi(); return (a && a.currentUser && a.currentUser.uid) || null; };
     window.sgSessionAccount = sessionAccount;

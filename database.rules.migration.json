@@ -38,6 +38,26 @@
         ".write": true
       }
     },
+    "nickOwners": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "appAdmins": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "(auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && root.child('sessions').child(auth.uid).child('id').val() == 'bot1' && $uid != 'bot1'",
+        ".validate": "newData.val() == true"
+      }
+    },
+    "bans": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true)) && $uid != 'bot1' && $uid != root.child('sessions').child(auth.uid).child('id').val()",
+        ".validate": "newData.child('at').val() == now && newData.child('by').val() == root.child('sessions').child(auth.uid).child('id').val()"
+      }
+    },
     "userIndex": {
       "$x": {
         ".read": true,
