@@ -226,3 +226,24 @@ with open(out, 'w') as f:
     json.dump({"rules": rules}, f, ensure_ascii=False, indent=2)
     f.write('\n')
 print('written', os.path.normpath(out))
+
+# Transition rules: the same paths, open to everyone except the root.
+# Publish these first so already logged-in devices move to secure sessions without
+# typing their code, then publish database.rules.json after a few days.
+open_rules = {".read": False, ".write": False}
+for key, node in rules.items():
+    if key.startswith('.'):
+        continue
+    child = {".read": True, ".write": True}
+    for k, v in node.items():
+        if k.startswith('$') and isinstance(v, dict) and '.indexOn' in v:
+            child['.indexOn'] = v['.indexOn']
+    entry = {"$x": child}
+    if key == 'userIndex':
+        entry['.read'] = True
+    open_rules[key] = entry
+out2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'database.rules.migration.json')
+with open(out2, 'w') as f:
+    json.dump({"rules": open_rules}, f, ensure_ascii=False, indent=2)
+    f.write('\n')
+print('written', os.path.normpath(out2))
