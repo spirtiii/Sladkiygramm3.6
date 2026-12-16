@@ -3334,6 +3334,7 @@
             peer.on('error', err => console.log('peer error', err?.type || err));
             peer.on('disconnected', () => setTimeout(() => { try { if(peer && !peer.destroyed && peer.disconnected) peer.reconnect(); } catch(e) {} }, 1500));
             ensureFavoritesChat();
+            syncUserIndex();
             bindBlockedWatcher();
             bindIncomingCallListener();
             document.getElementById('auth-screen').classList.remove('active');
@@ -5280,7 +5281,7 @@
             const cache = searchCache[kind];
             if(cache.data && Date.now() - cache.at < 60000) return Promise.resolve(cache.data);
             if(cache.pending) return cache.pending;
-            cache.pending = db.ref(kind).once('value').then(snap => {
+            cache.pending = db.ref(kind === 'users' ? 'userIndex' : kind).once('value').then(snap => {
                 const out = [];
                 snap.forEach(c => {
                     const v = c.val() || {};
@@ -5290,6 +5291,36 @@
                 return out;
             }).catch(e => { cache.pending = null; throw e; });
             return cache.pending;
+        }
+
+        const searchAvatarCache = new Map();
+        function loadSearchAvatar(item, el) {
+            const apply = av => { if(av && el.isConnected) { item.avatar = av; el.style.cssText += ';' + bgImageStyle(av); el.textContent = ''; } };
+            if(searchAvatarCache.has(item.id)) { const v = searchAvatarCache.get(item.id); if(v && v.then) v.then(apply); else apply(v); return; }
+            const pending = db.ref(`users/${item.id}/avatar`).once('value').then(s => { const v = s.val() || ''; searchAvatarCache.set(item.id, v); return v; }).catch(() => '');
+            searchAvatarCache.set(item.id, pending);
+            pending.then(apply);
+        }
+
+        // Public, minimal directory for search: userIndex/{id} = { nick, bio }.
+        // Search used to download the whole users tree (with everyone's chats and login codes).
+        function syncUserIndex() {
+            const pub = {};
+            const push = () => { if(pub.nick) db.ref(`userIndex/${myId}`).update(pub).catch(() => {}); };
+            db.ref(`users/${myId}/nick`).on('value', s => { if(s.val()) { pub.nick = String(s.val()); push(); } });
+            db.ref(`users/${myId}/bio`).on('value', s => { pub.bio = String(s.val() || '').slice(0, 100); push(); });
+            // One-time migration for accounts that haven't logged in since the index appeared.
+            // Stops working (silently) once the database rules close the users list.
+            if(localStorage.getItem('sladkiy_uidx_v1')) return;
+            localStorage.setItem('sladkiy_uidx_v1', '1');
+            db.ref('users').once('value').then(snap => {
+                const updates = {};
+                snap.forEach(c => {
+                    const v = c.val() || {};
+                    if(v.nick) updates[`userIndex/${c.key}`] = { nick: String(v.nick), bio: String(v.bio || '').slice(0, 100) };
+                });
+                if(Object.keys(updates).length) return db.ref().update(updates);
+            }).catch(() => {});
         }
 
         function runSearch() {
@@ -5317,6 +5348,7 @@
                     const name = groupsOnly ? (item.name || item.id) : item.nick;
                     const sub = groupsOnly ? (item.isChannel ? langData[currentLang].channel_type : langData[currentLang].group_type) : (item.bio || t('open_profile'));
                     div.innerHTML = `<div class="search-avatar" style="${bgImageStyle(item.avatar)}">${item.avatar ? '' : (groupsOnly ? '#' : escapeHtml(initialOf(name)))}</div><div style="min-width:0;flex:1;"><div style="font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(name)}</div><div style="font-size:12px;opacity:.72;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(sub)}</div></div>`;
+                    if(!groupsOnly && !item.avatar && i < 24) loadSearchAvatar(item, div.firstElementChild);
                     div.onclick = groupsOnly
                         ? () => {
                             if(!item.isMember) { showToast(t('private_group')); return; }
