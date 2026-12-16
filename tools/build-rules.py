@@ -155,9 +155,10 @@ rules = {
     },
 
     "users": {
+        ".read": ADMIN,  # app admins (bot1) see every account for moderation
         "$uid": {
             ".read": is_me("$uid"),
-            ".write": is_me("$uid"),
+            ".write": f"{is_me('$uid')} || {ADMIN}",
             "nick": {".read": "auth != null"},
             "avatar": {".read": "auth != null"},
             "bio": {".read": "auth != null"},
@@ -196,6 +197,7 @@ rules = {
         "$uid": {".write": f"{SIGNED} && {ME} == '{OWNER_ADMIN}' && $uid != '{OWNER_ADMIN}'", ".validate": "newData.val() == true"},
     },
     "bans": {
+        ".read": ADMIN,
         "$uid": {
             ".read": "auth != null",
             ".write": f"{ADMIN} && $uid != '{OWNER_ADMIN}' && $uid != {ME}",
@@ -215,15 +217,16 @@ rules = {
         }
     },
 
-    "messages": {"$cid": {".read": chat_ok("$cid"), ".write": chat_ok("$cid"), ".indexOn": ["from"]}},
+    "messages": {".read": ADMIN, "$cid": {".read": chat_ok("$cid"), ".write": f"{chat_ok('$cid')} || {ADMIN}", ".indexOn": ["from"]}},
     "pins": chat_node("cid"),
     "chatSettings": chat_node("cid"),
     "chatWallpapers": chat_node("cid"),
 
     "groups": {
+        ".read": ADMIN,
         "$gid": {
-            ".read": member("$gid"),
-            ".write": GROUP_WRITE,
+            ".read": f"{member('$gid')} || {ADMIN}",
+            ".write": f"({GROUP_WRITE}) || {ADMIN}",
             # Shown on invite links before joining
             "name": {".read": "auth != null"},
             "avatar": {".read": "auth != null"},
@@ -264,6 +267,7 @@ rules = {
 
     # 5 reports from different users block an account
     "reports": {
+        ".read": ADMIN,  # the monitoring panel lists everyone who was reported
         "$target": {
             ".write": ADMIN,  # an admin can clear reports
             "count": {
@@ -296,6 +300,7 @@ print('written', os.path.normpath(out))
 open_rules = {".read": False, ".write": False}
 # Admin powers need a real session even during the transition
 STRICT_DURING_MIGRATION = {'appAdmins', 'bans'}
+ADMIN_READ = {'users', 'messages', 'groups', 'reports'}
 for key, node in rules.items():
     if key.startswith('.'):
         continue
@@ -309,6 +314,8 @@ for key, node in rules.items():
     entry = {"$x": child}
     if key == 'userIndex':
         entry['.read'] = True
+    if key in ADMIN_READ:          # admins can enumerate these even during the transition
+        entry['.read'] = ADMIN
     open_rules[key] = entry
 out2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'database.rules.migration.json')
 with open(out2, 'w') as f:

@@ -80,9 +80,10 @@
       }
     },
     "users": {
+      ".read": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true))",
       "$uid": {
         ".read": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && root.child('sessions').child(auth.uid).child('id').val() == $uid)",
-        ".write": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && root.child('sessions').child(auth.uid).child('id').val() == $uid)",
+        ".write": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && root.child('sessions').child(auth.uid).child('id').val() == $uid) || ((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true))",
         "nick": {
           ".read": "auth != null"
         },
@@ -123,6 +124,7 @@
       }
     },
     "bans": {
+      ".read": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true))",
       "$uid": {
         ".read": "auth != null",
         ".write": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true)) && $uid != 'bot1' && $uid != root.child('sessions').child(auth.uid).child('id').val()",
@@ -146,9 +148,10 @@
       }
     },
     "messages": {
+      ".read": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true))",
       "$cid": {
         ".read": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && ($cid == 'favorites_' + root.child('sessions').child(auth.uid).child('id').val() || ($cid.beginsWith('group_') && ((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && root.child('groups').child($cid).child('members').child(root.child('sessions').child(auth.uid).child('id').val()).exists())) || (!$cid.beginsWith('group_') && !$cid.beginsWith('favorites_') && ($cid.beginsWith(root.child('sessions').child(auth.uid).child('id').val() + '_') || $cid.endsWith('_' + root.child('sessions').child(auth.uid).child('id').val())))))",
-        ".write": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && ($cid == 'favorites_' + root.child('sessions').child(auth.uid).child('id').val() || ($cid.beginsWith('group_') && ((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && root.child('groups').child($cid).child('members').child(root.child('sessions').child(auth.uid).child('id').val()).exists())) || (!$cid.beginsWith('group_') && !$cid.beginsWith('favorites_') && ($cid.beginsWith(root.child('sessions').child(auth.uid).child('id').val() + '_') || $cid.endsWith('_' + root.child('sessions').child(auth.uid).child('id').val())))))",
+        ".write": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && ($cid == 'favorites_' + root.child('sessions').child(auth.uid).child('id').val() || ($cid.beginsWith('group_') && ((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && root.child('groups').child($cid).child('members').child(root.child('sessions').child(auth.uid).child('id').val()).exists())) || (!$cid.beginsWith('group_') && !$cid.beginsWith('favorites_') && ($cid.beginsWith(root.child('sessions').child(auth.uid).child('id').val() + '_') || $cid.endsWith('_' + root.child('sessions').child(auth.uid).child('id').val()))))) || ((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true))",
         ".indexOn": [
           "from"
         ]
@@ -173,9 +176,10 @@
       }
     },
     "groups": {
+      ".read": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true))",
       "$gid": {
-        ".read": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && root.child('groups').child($gid).child('members').child(root.child('sessions').child(auth.uid).child('id').val()).exists())",
-        ".write": "(auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && $gid.beginsWith('group_') && ((!data.exists() && newData.child('owner').val() == root.child('sessions').child(auth.uid).child('id').val() && newData.child('members').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) || (data.exists() && (data.child('owner').val() == root.child('sessions').child(auth.uid).child('id').val() || data.child('admins').child(root.child('sessions').child(auth.uid).child('id').val()).exists())))",
+        ".read": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && root.child('groups').child($gid).child('members').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) || ((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true))",
+        ".write": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && $gid.beginsWith('group_') && ((!data.exists() && newData.child('owner').val() == root.child('sessions').child(auth.uid).child('id').val() && newData.child('members').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) || (data.exists() && (data.child('owner').val() == root.child('sessions').child(auth.uid).child('id').val() || data.child('admins').child(root.child('sessions').child(auth.uid).child('id').val()).exists())))) || ((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true))",
         "name": {
           ".read": "auth != null"
         },
@@ -262,6 +266,7 @@
       }
     },
     "reports": {
+      ".read": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true))",
       "$target": {
         ".write": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true))",
         "count": {

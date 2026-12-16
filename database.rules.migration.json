@@ -42,7 +42,8 @@
       "$x": {
         ".read": true,
         ".write": true
-      }
+      },
+      ".read": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true))"
     },
     "nickOwners": {
       "$x": {
@@ -58,6 +59,7 @@
       }
     },
     "bans": {
+      ".read": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true))",
       "$uid": {
         ".read": "auth != null",
         ".write": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true)) && $uid != 'bot1' && $uid != root.child('sessions').child(auth.uid).child('id').val()",
@@ -78,7 +80,8 @@
         ".indexOn": [
           "from"
         ]
-      }
+      },
+      ".read": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true))"
     },
     "pins": {
       "$x": {
@@ -102,7 +105,8 @@
       "$x": {
         ".read": true,
         ".write": true
-      }
+      },
+      ".read": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true))"
     },
     "joinTokens": {
       "$x": {
@@ -159,7 +163,8 @@
       "$x": {
         ".read": true,
         ".write": true
-      }
+      },
+      ".read": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true))"
     }
   }
 }
