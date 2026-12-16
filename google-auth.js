@@ -1,7 +1,7 @@
 /* Sladkiygramm — Google sign-in as a second way to log in.
  * The nickname + access code login stays the primary one.
- * Mapping:  googleLinks/{googleUid} = accountId
- *           users/{accountId}/google = { uid, email, name, linkedAt }
+ * Mapping:  sessions/{googleUid} = { id }  (created with a one-time link token, see session.js)
+ *           users/{accountId}/google = { uid, email, name, linkedAt }  (shown in Settings)
  */
 (function () {
     'use strict';
@@ -85,16 +85,14 @@
     }
 
     /* Popup first; if the browser blocks it (or we run as an installed iOS app), fall back to redirect. */
-    async function googleSignIn(intent) {
-        const a = auth();
-        if (!a) { showToast(tr('g_failed')); return null; }
+    async function googleSignIn(a, intent) {
         const standaloneIOS = navigator.standalone === true;
-        if (!standaloneIOS) {
+        if (!standaloneIOS || intent.type !== 'login') {
             try {
                 const res = await a.signInWithPopup(provider());
                 return res.user;
             } catch (err) {
-                if (err && err.code !== 'auth/popup-blocked' && err.code !== 'auth/operation-not-supported-in-this-environment') throw err;
+                if (intent.type !== 'login' || (err && err.code !== 'auth/popup-blocked' && err.code !== 'auth/operation-not-supported-in-this-environment')) throw err;
             }
         }
         sessionStorage.setItem(INTENT_KEY, JSON.stringify(intent));
@@ -106,56 +104,58 @@
         return { uid: user.uid, email: user.email || '', name: user.displayName || '', linkedAt: firebase.database.ServerValue.TIMESTAMP };
     }
 
+    /* A second Firebase app, so connecting Google never signs this device out of its own session. */
+    function linkerApp() {
+        return firebase.apps.find(x => x.name === 'sg-link') || firebase.initializeApp(firebaseConfig, 'sg-link');
+    }
+
     /* ---------- Login ---------- */
+    // sessions/{googleUid} = { id } is created when Google is connected in Settings
     async function finishLogin(user, newNick) {
-        const linked = await db.ref('googleLinks/' + user.uid).once('value');
-        let accountId = linked.val();
+        const accountId = await sgSessionAccount(user.uid);
         if (accountId) {
-            // A stale link (account unlinked or relinked elsewhere) must not log anyone in
-            const g = await db.ref('users/' + accountId + '/google/uid').once('value');
-            if (g.val() !== user.uid) accountId = null;
+            const nick = await sgReadOrNull('users/' + accountId + '/nick');
+            return enter(accountId, nick || ('$' + accountId));
         }
-        if (!accountId) {
-            if (newNick && /^[a-zA-Z0-9]+$/.test(newNick)) {
-                const id = newNick.toLowerCase();
-                const [code0, nick0] = await Promise.all(['loginCode', 'nick'].map(f => db.ref('users/' + id + '/' + f).once('value')));
-                if (!code0.exists() && !nick0.exists()) {
-                    const code = Math.floor(1000 + Math.random() * 9000).toString();
-                    await db.ref('users/' + id).update({ loginCode: code, nick: '$' + newNick, google: googleInfo(user) });
-                    await db.ref('googleLinks/' + user.uid).set(id);
+        if (newNick && /^[a-zA-Z0-9]{1,32}$/.test(newNick) && !sgIsReserved(newNick.toLowerCase())) {
+            const id = newNick.toLowerCase();
+            const taken = await sgReadOrNull('users/' + id + '/nick');
+            if (taken == null) {
+                try {
+                    await sgCreateAccount(user.uid, id, { email: user.email || '' });
+                    await db.ref('users/' + id).update({ nick: '$' + newNick, google: googleInfo(user) });
                     showToast(tr('g_created'));
                     return enter(id, '$' + newNick);
-                }
+                } catch (e) { console.warn('google create', e); }
             }
-            showNoAccount();
-            try { await auth().signOut(); } catch (e) {}
-            return;
         }
-        const nick = await db.ref('users/' + accountId + '/nick').once('value');
-        enter(accountId, nick.val() || ('$' + accountId));
+        showNoAccount();
+        // Back to an anonymous device session
+        try { await auth().signOut(); } catch (e) {}
+        sgEnsureAuth();
     }
 
     function enter(id, nick) {
         myId = id;
         myNick = nick;
-        localStorage.setItem('sladkiy_trusted_' + myId, 'true');
         startApp();
     }
 
     function showNoAccount() {
         const box = document.getElementById('g-auth-note');
         if (box) { box.textContent = tr('g_no_account'); box.hidden = false; }
-        const nickInput = document.getElementById('nick-input');
-        nickInput?.focus();
+        document.getElementById('nick-input')?.focus();
     }
 
     async function loginWithGoogle() {
         if (busy) return;
         if (typeof isRateLimited === 'function' && isRateLimited('auth', 6, 60000)) { showToast(t('auth_rate_limited')); return; }
+        const a = auth();
+        if (!a) { showToast(tr('g_failed')); return; }
         const newNick = document.getElementById('nick-input')?.value.trim() || '';
         setBusy(true);
         try {
-            const user = await googleSignIn({ type: 'login', nick: newNick });
+            const user = await googleSignIn(a, { type: 'login', nick: newNick });
             if (user) await finishLogin(user, newNick);
         } catch (err) {
             console.warn('google login', err);
@@ -163,55 +163,56 @@
         } finally { setBusy(false); }
     }
 
-    /* ---------- Link / change / unlink from Settings ---------- */
-    async function finishLink(user, accountId) {
-        if (!accountId || accountId !== myId) return;
-        const owner = (await db.ref('googleLinks/' + user.uid).once('value')).val();
-        if (owner && owner !== myId) {
-            const ownerGoogle = (await db.ref('users/' + owner + '/google/uid').once('value')).val();
-            if (ownerGoogle === user.uid) {
-                const nick = (await db.ref('users/' + owner + '/nick').once('value')).val() || ('$' + owner);
-                showToast(tr('g_taken').replace('{nick}', nick));
-                return;
-            }
-        }
-        const prev = (await db.ref('users/' + myId + '/google/uid').once('value')).val();
-        const updates = {};
-        if (prev && prev !== user.uid) {
-            const prevOwner = (await db.ref('googleLinks/' + prev).once('value')).val();
-            if (prevOwner === myId) updates['googleLinks/' + prev] = null;
-        }
-        updates['googleLinks/' + user.uid] = myId;
-        updates['users/' + myId + '/google'] = googleInfo(user);
-        await db.ref().update(updates);
-        showToast(tr('g_linked_ok'));
-    }
-
+    /* ---------- Connect / change / disconnect from Settings ---------- */
     async function connectGoogle() {
         if (busy || !myId) return;
         setBusy(true);
+        let token = null;
+        const app = linkerApp();
         try {
-            const user = await googleSignIn({ type: 'link', id: myId });
-            if (user) await finishLink(user, myId);
+            token = await sgCreateLinkToken();
+            const user = await googleSignIn(app.auth(), { type: 'link' });
+            if (!user) return;
+            const prev = currentLink && currentLink.uid;
+            // The rules accept this session because the token was issued by this account
+            await app.database().ref('sessions/' + user.uid).set({ id: myId, link: token, email: user.email || '' });
+            await db.ref('users/' + myId + '/google').set(googleInfo(user));
+            if (prev && prev !== user.uid) {
+                await moveDeviceOff(prev);
+                db.ref('sessions/' + prev).remove().catch(() => {});
+            }
+            showToast(tr('g_linked_ok'));
         } catch (err) {
             console.warn('google link', err);
             showToast(errorText(err));
-        } finally { setBusy(false); }
+        } finally {
+            if (token) db.ref('linkTokens/' + myId + '/' + token).remove().catch(() => {});
+            try { await app.auth().signOut(); } catch (e) {}
+            setBusy(false);
+        }
+    }
+
+    /* If this device itself is signed in with that Google account, move it to a fresh anonymous session first. */
+    async function moveDeviceOff(googleUid) {
+        const a = auth();
+        if (!a || !a.currentUser || a.currentUser.uid !== googleUid) return;
+        const token = await sgCreateLinkToken();
+        await a.signOut();
+        const uid = await sgEnsureAuth();
+        await db.ref('sessions/' + uid).set({ id: myId, link: token });
+        db.ref('linkTokens/' + myId + '/' + token).remove().catch(() => {});
     }
 
     async function unlinkGoogle() {
         if (busy || !myId) return;
         if (!confirm(tr('g_unlink_confirm'))) return;
+        const g = currentLink && currentLink.uid;
         setBusy(true);
         try {
-            const prev = (await db.ref('users/' + myId + '/google/uid').once('value')).val();
+            if (g) await moveDeviceOff(g);
             const updates = { ['users/' + myId + '/google']: null };
-            if (prev) {
-                const owner = (await db.ref('googleLinks/' + prev).once('value')).val();
-                if (owner === myId) updates['googleLinks/' + prev] = null;
-            }
+            if (g) updates['sessions/' + g] = null;
             await db.ref().update(updates);
-            try { await auth()?.signOut(); } catch (e) {}
             showToast(tr('g_unlinked_ok'));
         } catch (err) {
             console.warn('google unlink', err);
@@ -279,7 +280,7 @@
         linkRef.on('value', s => renderSettings(s.val()));
     }
 
-    /* ---------- Redirect fallback ---------- */
+    /* ---------- Redirect fallback (login only) ---------- */
     async function handleRedirect() {
         const raw = sessionStorage.getItem(INTENT_KEY);
         if (!raw) return;
@@ -290,13 +291,7 @@
         try { intent = JSON.parse(raw) || {}; } catch (e) {}
         try {
             const res = await a.getRedirectResult();
-            if (!res || !res.user) return;
-            if (intent.type === 'link') {
-                const wait = () => myId === intent.id ? finishLink(res.user, intent.id) : setTimeout(wait, 300);
-                wait();
-            } else if (!localStorage.getItem('sladkiy_session_user')) {
-                await finishLogin(res.user, intent.nick || '');
-            }
+            if (res && res.user && !localStorage.getItem('sladkiy_session_user')) await finishLogin(res.user, intent.nick || '');
         } catch (err) {
             console.warn('google redirect', err);
             showToast(errorText(err));
@@ -320,13 +315,7 @@
         // The core's onload runs after this script; wait for the Firebase app before touching auth
         const ready = () => {
             if (!db) return setTimeout(ready, 100);
-            const pendingRedirect = !!sessionStorage.getItem(INTENT_KEY);
             handleRedirect();
-            // Logged out of the app (or never logged in) → don't keep a Google session around
-            if (!pendingRedirect && !localStorage.getItem('sladkiy_session_user')) {
-                const a = auth();
-                const off = a && a.onAuthStateChanged(u => { off && off(); if (u && !busy && !localStorage.getItem('sladkiy_session_user')) a.signOut().catch(() => {}); });
-            }
             if (myId) watchLink();
         };
         ready();

@@ -1,0 +1,159 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "sessions": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "secrets": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "loginThrottle": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "loginTry": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "linkTokens": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "users": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "nickOwners": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "appAdmins": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "(auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && root.child('sessions').child(auth.uid).child('id').val() == 'bot1' && $uid != 'bot1'",
+        ".validate": "newData.val() == true"
+      }
+    },
+    "bans": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "((auth != null && root.child('sessions').child(auth.uid).child('id').isString() && !root.child('bans').child(root.child('sessions').child(auth.uid).child('id').val()).exists()) && (root.child('sessions').child(auth.uid).child('id').val() == 'bot1' || root.child('appAdmins').child(root.child('sessions').child(auth.uid).child('id').val()).val() == true)) && $uid != 'bot1' && $uid != root.child('sessions').child(auth.uid).child('id').val()",
+        ".validate": "newData.child('at').val() == now && newData.child('by').val() == root.child('sessions').child(auth.uid).child('id').val()"
+      }
+    },
+    "userIndex": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      },
+      ".read": true
+    },
+    "messages": {
+      "$x": {
+        ".read": true,
+        ".write": true,
+        ".indexOn": [
+          "from"
+        ]
+      }
+    },
+    "pins": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "chatSettings": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "chatWallpapers": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "groups": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "joinTokens": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "groupTyping": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "groupCalls": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "groupCallRooms": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "callSessions": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "stories": {
+      "$x": {
+        ".read": true,
+        ".write": true,
+        ".indexOn": [
+          "at"
+        ]
+      }
+    },
+    "storyViews": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "blocks": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "reports": {
+      "$x": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }
+}
