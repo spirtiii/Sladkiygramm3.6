@@ -60,7 +60,7 @@
         if (!/^[a-z0-9]+$/.test(id)) return;
         const wait = () => {
             if (typeof db === 'undefined' || !db) return setTimeout(wait, 150);
-            db.ref('users/' + id + '/nick').once('value').then(s => {
+            Promise.resolve(window.sgEnsureAuth ? sgEnsureAuth() : null).then(() => db.ref('users/' + id + '/nick').once('value')).then(s => {
                 if (!s.exists() || localStorage.getItem('sladkiy_session_user')) return;
                 const nick = String(s.val());
                 const banner = document.createElement('div');

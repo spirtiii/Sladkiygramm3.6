@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Builds database.rules.json (Firebase Realtime Database security rules).
+
+Run:  python3 tools/build-rules.py
+The rules are long and repetitive, so they are generated from the helpers below.
+"""
+import json, os
+
+ME = "root.child('sessions').child(auth.uid).child('id').val()"
+SIGNED = "(auth != null && root.child('sessions').child(auth.uid).child('id').isString())"
+ID_RE = "/^[a-z0-9]{1,32}$/"
+RESERVED = "/^(null|undefined|true|false|group|favorites)$/"
+
+
+def is_me(x):
+    return f"({SIGNED} && {ME} == {x})"
+
+
+def member(g):
+    return f"({SIGNED} && root.child('groups').child({g}).child('members').child({ME}).exists())"
+
+
+def chat_ok(c):
+    """Access to a chat by its message path: favorites_<me>, group_<id> (members) or <a>_<b> (the two users)."""
+    return (f"({SIGNED} && ({c} == 'favorites_' + {ME}"
+            f" || ({c}.beginsWith('group_') && {member(c)})"
+            f" || (!{c}.beginsWith('group_') && !{c}.beginsWith('favorites_')"
+            f" && ({c}.beginsWith({ME} + '_') || {c}.endsWith('_' + {ME})))))")
+
+
+def chat_node(var):
+    return {"$" + var: {".read": chat_ok("$" + var), ".write": chat_ok("$" + var)}}
+
+
+SID = "newData.child('id').val()"
+CODE_OK = (f"(root.child('loginTry').child({SID}).child('by').val() == auth.uid"
+           f" && root.child('loginThrottle').child({SID}).child('at').val() > now - 60000"
+           f" && (root.child('secrets').child({SID}).child('code').val() == root.child('loginTry').child({SID}).child('code').val()"
+           f" || (!root.child('secrets').child({SID}).exists()"
+           f" && root.child('users').child({SID}).child('loginCode').val() == root.child('loginTry').child({SID}).child('code').val())))")
+NEW_ACCOUNT = (f"(!root.child('secrets').child({SID}).exists()"
+               f" && !root.child('users').child({SID}).child('loginCode').exists()"
+               f" && newData.parent().parent().child('secrets').child({SID}).child('code').exists())")
+LINK_OK = (f"(newData.child('link').isString()"
+           f" && root.child('linkTokens').child({SID}).child(newData.child('link').val()).child('at').val() > now - 600000)")
+
+T = "data.child('at').val()"
+N = "data.child('n').val()"
+THROTTLE = (
+    "auth != null && $id.matches(" + ID_RE + ") && newData.child('at').val() == now && ("
+    "((!data.exists() || data.child('since').val() < now - 3600000)"
+    " && newData.child('n').val() == 1 && newData.child('since').val() == now)"
+    " || (data.exists() && data.child('since').val() >= now - 3600000"
+    f" && newData.child('n').val() == {N} + 1 && newData.child('since').val() == data.child('since').val()"
+    f" && (({N} < 5 && {T} < now - 2000) || ({N} < 15 && {T} < now - 20000) || {T} < now - 120000)))")
+
+GROUP_WRITE = (
+    f"{SIGNED} && $gid.beginsWith('group_') && ("
+    f"(!data.exists() && newData.child('owner').val() == {ME} && newData.child('members').child({ME}).exists())"
+    f" || (data.exists() && (data.child('owner').val() == {ME} || data.child('admins').child({ME}).exists())))")
+
+JOIN_OK = (f"newData.val() == true && root.child('groups').child($gid).child('inviteToken').isString()"
+           f" && root.child('groups').child($gid).child('inviteToken').val()"
+           f" == newData.parent().parent().parent().parent().child('joinTokens').child($gid).child($uid).val()")
+
+CALL_PARTY = f"(data.child('caller').val() == {ME} || data.child('callee').val() == {ME})"
+ROOM_OLD = member("data.child('groupId').val()")
+ROOM_NEW = member("newData.child('groupId').val()")
+
+rules = {
+    ".read": False,
+    ".write": False,
+
+    # Which account each signed-in device (Firebase Auth user) is logged into
+    "sessions": {
+        "$authUid": {
+            ".read": "auth != null && auth.uid == $authUid",
+            ".write": (f"auth != null && ((auth.uid == $authUid && newData.exists() && ({CODE_OK} || {NEW_ACCOUNT} || {LINK_OK}))"
+                       f" || (!newData.exists() && (auth.uid == $authUid || data.child('id').val() == {ME})))"),
+            ".validate": f"newData.child('id').isString() && newData.child('id').val().matches({ID_RE}) && !newData.child('id').val().matches({RESERVED})",
+        }
+    },
+
+    # Access codes: never readable by others, checked only inside these rules
+    "secrets": {
+        "$id": {
+            ".read": is_me("$id"),
+            ".write": (f"newData.exists() && $id.matches({ID_RE}) && !$id.matches({RESERVED}) && ({is_me('$id')}"
+                       f" || (auth != null && !data.exists() && !root.child('users').child($id).child('loginCode').exists()"
+                       f" && newData.parent().parent().child('sessions').child(auth.uid).child('id').val() == $id))"),
+            ".validate": "newData.hasChildren(['code'])",
+            "code": {".validate": "newData.isString() && newData.val().matches(/^[0-9]{4,8}$/)"},
+            "$other": {".validate": False},
+        }
+    },
+    "loginThrottle": {
+        "$id": {
+            ".read": "auth != null",
+            ".write": THROTTLE,
+            "$other": {".validate": "$other == 'at' || $other == 'n' || $other == 'since'"},
+        }
+    },
+    "loginTry": {
+        "$id": {
+            ".read": False,
+            ".write": "auth != null && newData.child('by').val() == auth.uid && newData.parent().parent().child('loginThrottle').child($id).child('at').val() == now",
+            ".validate": "newData.child('code').isString() && newData.child('code').val().matches(/^[0-9]{1,8}$/)",
+        }
+    },
+    "linkTokens": {
+        "$id": {
+            "$token": {
+                ".read": False,
+                ".write": f"{is_me('$id')} && $token.matches(/^[a-z0-9]{{16,48}}$/) && (!newData.exists() || newData.child('at').val() == now)",
+            }
+        }
+    },
+
+    "users": {
+        "$uid": {
+            ".read": is_me("$uid"),
+            ".write": is_me("$uid"),
+            "nick": {".read": "auth != null"},
+            "avatar": {".read": "auth != null"},
+            "bio": {".read": "auth != null"},
+            "online": {".read": "auth != null"},
+            "lastSeen": {".read": "auth != null"},
+            "chats": {
+                "$cid": {
+                    # The other person writes typing/unread/last message into my entry about them;
+                    # group members update each other's entry for that group
+                    ".read": f"{is_me('$cid')} || ($cid.beginsWith('group_') && {member('$cid')})",
+                    ".write": f"{is_me('$cid')} || ($cid.beginsWith('group_') && {member('$cid')})",
+                }
+            },
+            "incomingCall": {
+                ".write": (f"{SIGNED} && ((newData.isString() && root.child('callSessions').child(newData.val()).child('caller').val() == {ME})"
+                           f" || (!newData.exists() && data.isString() && (root.child('callSessions').child(data.val()).child('caller').val() == {ME}"
+                           f" || root.child('callSessions').child(data.val()).child('callee').val() == {ME})))"),
+            },
+        }
+    },
+
+    # Public directory for search: nickname and bio only
+    "userIndex": {
+        ".read": "auth != null",
+        "$uid": {
+            ".write": is_me("$uid"),
+            ".validate": "newData.child('nick').isString() && newData.child('nick').val().length <= 40",
+            "nick": {".validate": "newData.isString()"},
+            "bio": {".validate": "newData.isString() && newData.val().length <= 100"},
+            "$other": {".validate": False},
+        }
+    },
+
+    "messages": {"$cid": {".read": chat_ok("$cid"), ".write": chat_ok("$cid"), ".indexOn": ["from"]}},
+    "pins": chat_node("cid"),
+    "chatSettings": chat_node("cid"),
+    "chatWallpapers": chat_node("cid"),
+
+    "groups": {
+        "$gid": {
+            ".read": member("$gid"),
+            ".write": GROUP_WRITE,
+            # Shown on invite links before joining
+            "name": {".read": "auth != null"},
+            "avatar": {".read": "auth != null"},
+            "isChannel": {".read": "auth != null"},
+            "members": {
+                "$uid": {
+                    ".read": is_me("$uid"),
+                    # Leave, or join with the invite token (written to joinTokens in the same update)
+                    ".write": f"{is_me('$uid')} && (!newData.exists() || ({JOIN_OK}))",
+                }
+            },
+            "admins": {"$uid": {".write": f"{is_me('$uid')} && !newData.exists()"}},
+        }
+    },
+    "joinTokens": {"$gid": {"$uid": {".read": False, ".write": is_me("$uid")}}},
+    "groupTyping": {"$gid": {".read": member("$gid"), ".write": f"!newData.exists() && {member('$gid')}",
+                              "$uid": {".write": f"{is_me('$uid')} && {member('$gid')}"}}},
+    "groupCalls": {"$gid": {".read": member("$gid"), ".write": member("$gid")}},
+    "groupCallRooms": {
+        "$room": {
+            ".read": f"data.child('groupId').isString() && {ROOM_OLD}",
+            ".write": (f"(newData.exists() && newData.child('groupId').isString() && {ROOM_NEW})"
+                       f" || (!newData.exists() && data.child('groupId').isString() && {ROOM_OLD})"),
+        }
+    },
+
+    "callSessions": {
+        "$id": {
+            ".read": f"{SIGNED} && (!data.exists() || {CALL_PARTY})",
+            ".write": f"{SIGNED} && ((!data.exists() && newData.child('caller').val() == {ME}) || (data.exists() && {CALL_PARTY}))",
+        }
+    },
+
+    "stories": {"$uid": {".read": "auth != null", ".write": is_me("$uid"), ".indexOn": ["at"]}},
+    "storyViews": {"$uid": {".read": is_me("$uid"), "$sid": {"$viewer": {".write": is_me("$viewer")}}}},
+
+    "blocks": {"$uid": {".read": is_me("$uid"), ".write": is_me("$uid"), "$target": {".read": is_me("$target")}}},
+
+    # 5 reports from different users block an account
+    "reports": {
+        "$target": {
+            "count": {
+                ".read": "auth != null",
+                ".write": (f"{SIGNED} && newData.val() == (data.exists() ? data.val() : 0) + 1"
+                           f" && !root.child('reports').child($target).child('by').child({ME}).exists()"
+                           f" && newData.parent().child('by').child({ME}).exists()"),
+            },
+            "by": {
+                "$r": {
+                    ".read": is_me("$r"),
+                    ".write": (f"{is_me('$r')} && !data.exists() && newData.exists()"
+                               f" && newData.parent().parent().child('count').val()"
+                               f" == (root.child('reports').child($target).child('count').exists() ? root.child('reports').child($target).child('count').val() : 0) + 1"),
+                }
+            },
+        }
+    },
+}
+
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'database.rules.json')
+with open(out, 'w') as f:
+    json.dump({"rules": rules}, f, ensure_ascii=False, indent=2)
+    f.write('\n')
+print('written', os.path.normpath(out))

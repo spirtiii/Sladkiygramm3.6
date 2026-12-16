@@ -752,7 +752,7 @@
         body.style-material .video-note-switch { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
         body.style-material .ripple { opacity: .14; }
     </style>
-    <link rel="stylesheet" href="features.css?v=3.9">
+    <link rel="stylesheet" href="features.css?v=3.9.1">
 </head>
 <body class="theme-space" onclick="hideAllMenus()">
 
@@ -812,9 +812,8 @@
         <div class="modal-content glass-panel">
             <span class="close-modal" onclick="closeModal('recovery-modal', true)">&times;</span>
             <h3 data-key="recovery_title">Recovery</h3>
-            <p style="font-size:13px; opacity:0.7; margin-bottom:20px;" data-key="recovery_desc">Enter a nickname of a friend you chatted with:</p>
-            <input type="text" id="recovery-input" placeholder="Friend's Nickname">
-            <button class="btn" onclick="checkRecovery()" data-key="check_btn">Check</button>
+            <p style="font-size:13px; opacity:0.8; margin-bottom:20px; line-height:1.45;" data-key="sec_recovery">Your code is shown in Profile on any device where you are logged in.</p>
+            <button class="btn" onclick="checkRecovery()" data-key="g_login">Sign in with Google</button>
         </div>
     </div>
 
@@ -1373,7 +1372,7 @@
                 no_avatar: "Set an avatar first", block: "Block", unblock: "Unblock", to_archive: "Archive", from_archive: "Unarchive", user_blocked: "User blocked", user_unblocked: "User unblocked",
                 unblock_first: "Unblock the user first", call_rejected: "Call declined", report_already: "You have already reported this user", report_sent: "Report sent", block_error: "Could not change block status",
                 select_members_alert: "Select members", profile_saved: "Profile saved", open_profile: "Open profile", wallpaper_updated: "Wallpaper updated", calling: "Calling...", incoming_call: "Incoming call...", connecting: "Connecting...", connected: "Connected",
-                wn: [["fab fa-google","3.9: Google sign-in","Sign in with Google as a second way in, without the access code. Connect, change or disconnect Google in Settings."],["fa-layer-group","3.8: folders & stories","Chat folders with swipe between them, 24-hour stories with replies and views."],["fa-face-smile","Stickers, polls, forwarding","Animated sticker pack, emoji panel, polls with live results, forwarding to several chats, one-tap translation."],["fa-wave-square","Voice messages","Waveform player, 1.5x/2x speed, mini player and auto-play of the next voice message."],["fa-clock","Schedule & disappear","Scheduled messages, reminders in Saved, disappearing messages per chat."],["fa-users","Group calls","Voice and video calls for up to 8 people right in a group."],["fa-bug","3.7.1: bug fixes","Calls: busy signal, no endless ringing, audio-only calls without a camera. Typing indicator no longer gets stuck. Group invite links, leaving groups, sound in gallery videos, video notes survive camera switch, chats load less data."],["fa-palette","Real Material You","Dynamic color: the whole interface is generated from one seed color, even from your avatar. New navigation bar, FAB, dialogs, snackbars and ripples."],["fa-wand-magic-sparkles","Smooth animations","Chats slide in and follow your finger on swipe back, chats glide when reordered, dialogs and menus animate in and out."],["fa-pen","Edit & copy","Edit your messages and copy text from the long-press menu. Enter sends a message."],["fa-calendar-day","Dates in chat","Day separators, grouped message bubbles, big emoji and clickable links."],["fa-bell","Notifications","In-app banners for new messages in other chats, unread counter on the tab and app icon."],["fa-bolt","Faster & safer","Fewer database subscriptions, lighter rendering, XSS protection, video notes button is back, offline app shell."]]
+                wn: [["fab fa-google","3.9: Google sign-in","Sign in with Google as a second way in, without the access code. Connect, change or disconnect Google in Settings."],["fa-shield-halved","Real protection","Access codes are hidden and checked by the server, guessing is rate-limited, and only participants can read a chat. Invite friends from Settings."],["fa-layer-group","3.8: folders & stories","Chat folders with swipe between them, 24-hour stories with replies and views."],["fa-face-smile","Stickers, polls, forwarding","Animated sticker pack, emoji panel, polls with live results, forwarding to several chats, one-tap translation."],["fa-wave-square","Voice messages","Waveform player, 1.5x/2x speed, mini player and auto-play of the next voice message."],["fa-clock","Schedule & disappear","Scheduled messages, reminders in Saved, disappearing messages per chat."],["fa-users","Group calls","Voice and video calls for up to 8 people right in a group."],["fa-bug","3.7.1: bug fixes","Calls: busy signal, no endless ringing, audio-only calls without a camera. Typing indicator no longer gets stuck. Group invite links, leaving groups, sound in gallery videos, video notes survive camera switch, chats load less data."],["fa-palette","Real Material You","Dynamic color: the whole interface is generated from one seed color, even from your avatar. New navigation bar, FAB, dialogs, snackbars and ripples."],["fa-wand-magic-sparkles","Smooth animations","Chats slide in and follow your finger on swipe back, chats glide when reordered, dialogs and menus animate in and out."],["fa-pen","Edit & copy","Edit your messages and copy text from the long-press menu. Enter sends a message."],["fa-calendar-day","Dates in chat","Day separators, grouped message bubbles, big emoji and clickable links."],["fa-bell","Notifications","In-app banners for new messages in other chats, unread counter on the tab and app icon."],["fa-bolt","Faster & safer","Fewer database subscriptions, lighter rendering, XSS protection, video notes button is back, offline app shell."]]
             },
             ru: {
                 slogan: "Твой тот самый сладкий мессенджер!", login_btn: "Полететь 🚀", chats: "Чаты", settings: "Настройки", profile: "Профиль", theme: "Тема", logout: "Выйти", save: "Сохранить", report: "Пожаловаться",
@@ -1418,7 +1417,7 @@
                 no_avatar: "Сначала поставьте аватарку", block: "Заблокировать", unblock: "Разблокировать", to_archive: "В архив", from_archive: "Из архива", user_blocked: "Пользователь заблокирован", user_unblocked: "Пользователь разблокирован",
                 unblock_first: "Сначала разблокируйте пользователя", call_rejected: "Звонок отклонён", report_already: "Вы уже отправили жалобу", report_sent: "Жалоба отправлена", block_error: "Ошибка блокировки, попробуйте снова",
                 select_members_alert: "Выберите участников", profile_saved: "Профиль сохранён", open_profile: "Открыть профиль", wallpaper_updated: "Обои обновлены", calling: "Звоним...", incoming_call: "Входящий звонок...", connecting: "Соединение...", connected: "Соединено",
-                wn: [["fab fa-google","3.9: вход через Google","Второй способ входа — через Google, без кода доступа. Подключить, сменить или отключить Google можно в Настройках."],["fa-layer-group","3.8: папки и истории","Папки чатов со свайпом между ними, истории на 24 часа с ответами и просмотрами."],["fa-face-smile","Стикеры, опросы, пересылка","Анимированные стикеры, панель эмодзи, опросы с живыми результатами, пересылка в несколько чатов, перевод в одно касание."],["fa-wave-square","Голосовые","Плеер с волной, скорость 1.5x/2x, мини-плеер и автопроигрывание следующего голосового."],["fa-clock","Отложенные и исчезающие","Отложенные сообщения, напоминания в Избранном, исчезающие сообщения в любом чате."],["fa-users","Групповые звонки","Голосовые и видеозвонки до 8 человек прямо в группе."],["fa-bug","3.7.1: исправления","Звонки: сигнал «занято», нет бесконечного гудка, звонок без камеры. «Печатает…» больше не зависает. Ссылки-приглашения в группы, выход из группы, звук в видео из галереи, кружки не ломаются при смене камеры, чаты грузят меньше данных."],["fa-palette","Настоящий Material You","Динамический цвет: весь интерфейс строится из одного цвета, даже с вашей аватарки. Новая навигация, FAB, диалоги, снекбары и волны при нажатии."],["fa-wand-magic-sparkles","Плавные анимации","Чат выезжает и тянется за пальцем при свайпе назад, чаты плавно переезжают при сортировке, диалоги и меню красиво появляются и исчезают."],["fa-pen","Редактирование и копирование","Изменяйте свои сообщения и копируйте текст из меню по долгому нажатию. Enter отправляет сообщение."],["fa-calendar-day","Даты в чате","Разделители по дням, сгруппированные пузыри, большие эмодзи и кликабельные ссылки."],["fa-bell","Уведомления","Баннеры о новых сообщениях в других чатах, счётчик непрочитанных на вкладке и иконке."],["fa-bolt","Быстрее и безопаснее","Меньше подписок к базе, лёгкая отрисовка, защита от XSS, вернулась кнопка видео-кружков, работа оболочки офлайн."]]
+                wn: [["fab fa-google","3.9: вход через Google","Второй способ входа — через Google, без кода доступа. Подключить, сменить или отключить Google можно в Настройках."],["fa-shield-halved","Настоящая защита","Коды доступа скрыты и проверяются сервером, подбор кода ограничен, а переписку видят только её участники. В Настройках можно пригласить друзей."],["fa-layer-group","3.8: папки и истории","Папки чатов со свайпом между ними, истории на 24 часа с ответами и просмотрами."],["fa-face-smile","Стикеры, опросы, пересылка","Анимированные стикеры, панель эмодзи, опросы с живыми результатами, пересылка в несколько чатов, перевод в одно касание."],["fa-wave-square","Голосовые","Плеер с волной, скорость 1.5x/2x, мини-плеер и автопроигрывание следующего голосового."],["fa-clock","Отложенные и исчезающие","Отложенные сообщения, напоминания в Избранном, исчезающие сообщения в любом чате."],["fa-users","Групповые звонки","Голосовые и видеозвонки до 8 человек прямо в группе."],["fa-bug","3.7.1: исправления","Звонки: сигнал «занято», нет бесконечного гудка, звонок без камеры. «Печатает…» больше не зависает. Ссылки-приглашения в группы, выход из группы, звук в видео из галереи, кружки не ломаются при смене камеры, чаты грузят меньше данных."],["fa-palette","Настоящий Material You","Динамический цвет: весь интерфейс строится из одного цвета, даже с вашей аватарки. Новая навигация, FAB, диалоги, снекбары и волны при нажатии."],["fa-wand-magic-sparkles","Плавные анимации","Чат выезжает и тянется за пальцем при свайпе назад, чаты плавно переезжают при сортировке, диалоги и меню красиво появляются и исчезают."],["fa-pen","Редактирование и копирование","Изменяйте свои сообщения и копируйте текст из меню по долгому нажатию. Enter отправляет сообщение."],["fa-calendar-day","Даты в чате","Разделители по дням, сгруппированные пузыри, большие эмодзи и кликабельные ссылки."],["fa-bell","Уведомления","Баннеры о новых сообщениях в других чатах, счётчик непрочитанных на вкладке и иконке."],["fa-bolt","Быстрее и безопаснее","Меньше подписок к базе, лёгкая отрисовка, защита от XSS, вернулась кнопка видео-кружков, работа оболочки офлайн."]]
             },
             de: {
                 slogan: "Dein super-süßer Messenger!", login_btn: "Los 🚀", chats: "Chats", settings: "Einstellungen", profile: "Profil", theme: "Thema", logout: "Abmelden", save: "Profil speichern", report: "Melden",
@@ -1454,7 +1453,7 @@
                 no_avatar: "Lege zuerst einen Avatar fest", block: "Blockieren", unblock: "Entblocken", to_archive: "Archivieren", from_archive: "Aus Archiv", user_blocked: "Nutzer blockiert", user_unblocked: "Nutzer entblockt",
                 unblock_first: "Entblocke den Nutzer zuerst", call_rejected: "Anruf abgelehnt", report_already: "Du hast diesen Nutzer bereits gemeldet", report_sent: "Meldung gesendet", block_error: "Blockieren fehlgeschlagen",
                 select_members_alert: "Mitglieder auswählen", profile_saved: "Profil gespeichert", open_profile: "Profil öffnen", wallpaper_updated: "Hintergrund aktualisiert", calling: "Anruf...", incoming_call: "Eingehender Anruf...", connecting: "Verbinde...", connected: "Verbunden",
-                wn: [["fab fa-google","3.9: Google-Anmeldung","Mit Google anmelden als zweiter Weg, ohne Zugangscode. Google in den Einstellungen verbinden, ändern oder trennen."],["fa-layer-group","3.8: Ordner & Storys","Chat-Ordner mit Wischen, 24-Stunden-Storys mit Antworten und Aufrufen."],["fa-face-smile","Sticker, Umfragen, Weiterleiten","Animierte Sticker, Emoji-Panel, Umfragen mit Live-Ergebnissen, Weiterleiten, Übersetzen."],["fa-wave-square","Sprachnachrichten","Wellenform-Player, 1.5x/2x, Mini-Player und Autoplay der nächsten Nachricht."],["fa-clock","Planen & Selbstlöschen","Geplante Nachrichten, Erinnerungen, selbstlöschende Nachrichten."],["fa-users","Gruppenanrufe","Sprach- und Videoanrufe mit bis zu 8 Personen in Gruppen."],["fa-bug","3.7.1: Fehlerbehebungen","Anrufe: Besetztzeichen, kein endloses Klingeln, Anrufe ohne Kamera. Tipp-Anzeige hängt nicht mehr. Gruppen-Einladungslinks, Gruppe verlassen, Ton in Galerie-Videos, Videonotizen beim Kamerawechsel, Chats laden weniger Daten."],["fa-palette","Echtes Material You","Dynamische Farbe: die ganze Oberfläche entsteht aus einer Grundfarbe, sogar aus deinem Avatar. Neue Navigationsleiste, FAB, Dialoge, Snackbars und Ripples."],["fa-wand-magic-sparkles","Flüssige Animationen","Chats gleiten herein und folgen beim Zurückwischen dem Finger, Chats gleiten beim Umsortieren, Dialoge und Menüs sind animiert."],["fa-pen","Bearbeiten & Kopieren","Bearbeite eigene Nachrichten und kopiere Text per Langdruck. Enter sendet."],["fa-calendar-day","Daten im Chat","Tagestrenner, gruppierte Blasen, große Emojis und klickbare Links."],["fa-bell","Benachrichtigungen","Banner für neue Nachrichten in anderen Chats, Ungelesen-Zähler im Tab und App-Icon."],["fa-bolt","Schneller & sicherer","Weniger Datenbank-Abos, leichteres Rendering, XSS-Schutz, Videonotiz-Taste ist zurück, Offline-App-Hülle."]]
+                wn: [["fab fa-google","3.9: Google-Anmeldung","Mit Google anmelden als zweiter Weg, ohne Zugangscode. Google in den Einstellungen verbinden, ändern oder trennen."],["fa-shield-halved","Echter Schutz","Zugangscodes sind versteckt und werden vom Server geprüft, Raten ist begrenzt, und nur Teilnehmer können einen Chat lesen. Lade Freunde in den Einstellungen ein."],["fa-layer-group","3.8: Ordner & Storys","Chat-Ordner mit Wischen, 24-Stunden-Storys mit Antworten und Aufrufen."],["fa-face-smile","Sticker, Umfragen, Weiterleiten","Animierte Sticker, Emoji-Panel, Umfragen mit Live-Ergebnissen, Weiterleiten, Übersetzen."],["fa-wave-square","Sprachnachrichten","Wellenform-Player, 1.5x/2x, Mini-Player und Autoplay der nächsten Nachricht."],["fa-clock","Planen & Selbstlöschen","Geplante Nachrichten, Erinnerungen, selbstlöschende Nachrichten."],["fa-users","Gruppenanrufe","Sprach- und Videoanrufe mit bis zu 8 Personen in Gruppen."],["fa-bug","3.7.1: Fehlerbehebungen","Anrufe: Besetztzeichen, kein endloses Klingeln, Anrufe ohne Kamera. Tipp-Anzeige hängt nicht mehr. Gruppen-Einladungslinks, Gruppe verlassen, Ton in Galerie-Videos, Videonotizen beim Kamerawechsel, Chats laden weniger Daten."],["fa-palette","Echtes Material You","Dynamische Farbe: die ganze Oberfläche entsteht aus einer Grundfarbe, sogar aus deinem Avatar. Neue Navigationsleiste, FAB, Dialoge, Snackbars und Ripples."],["fa-wand-magic-sparkles","Flüssige Animationen","Chats gleiten herein und folgen beim Zurückwischen dem Finger, Chats gleiten beim Umsortieren, Dialoge und Menüs sind animiert."],["fa-pen","Bearbeiten & Kopieren","Bearbeite eigene Nachrichten und kopiere Text per Langdruck. Enter sendet."],["fa-calendar-day","Daten im Chat","Tagestrenner, gruppierte Blasen, große Emojis und klickbare Links."],["fa-bell","Benachrichtigungen","Banner für neue Nachrichten in anderen Chats, Ungelesen-Zähler im Tab und App-Icon."],["fa-bolt","Schneller & sicherer","Weniger Datenbank-Abos, leichteres Rendering, XSS-Schutz, Videonotiz-Taste ist zurück, Offline-App-Hülle."]]
             }
         };
 
@@ -1887,8 +1886,8 @@
                 registerServiceWorker();
                 requestNotifPermission();
 
-                if (savedSession) { myId = savedSession; myNick = localStorage.getItem('sladkiy_session_nick'); startApp(); }
-                processJoinInviteFromUrl();
+                if (savedSession) resumeSavedSession(savedSession);
+                else processJoinInviteFromUrl();
             } catch(e) { console.error(e); hideSplash(); }
         };
 
@@ -1959,7 +1958,7 @@
             document.getElementById('legal-text').innerHTML = langData[lang].legal_content;
             document.getElementById('nick-input').placeholder = t('nick_placeholder');
             document.getElementById('search-input').placeholder = t('search_placeholder');
-            document.getElementById('recovery-input').placeholder = t('recovery_placeholder');
+            // recovery input removed in 3.9.1 (codes are hidden now)
             document.getElementById('group-name-input').placeholder = t('group_name_placeholder');
             document.getElementById('group-title-input').placeholder = t('group_name');
             document.getElementById('group-desc-input').placeholder = t('group_desc');
@@ -2244,6 +2243,13 @@
         function bindBlockedWatcher() {
             if(blockedWatcherBound || !myId) return;
             blockedWatcherBound = true;
+            // Blocked by an admin (users/{id}/blocked) or by 5 reports from different users
+            db.ref(`reports/${myId}/count`).on('value', s => {
+                if((Number(s.val()) || 0) >= 5 && !document.getElementById('account-blocked-screen').classList.contains('active')) {
+                    document.getElementById('account-blocked-screen').classList.add('active');
+                    setTimeout(forceLogoutBlocked, 1200);
+                }
+            }, () => {});
             db.ref(`users/${myId}/blocked`).on('value', snap => {
                 const val = snap.val();
                 if(val) {
@@ -2257,7 +2263,7 @@
             localStorage.removeItem('sladkiy_session_user');
             localStorage.removeItem('sladkiy_session_nick');
             localStorage.removeItem('sladkiy_trusted_' + myId);
-            location.reload();
+            Promise.resolve(window.sgSignOut ? sgSignOut() : null).catch(() => {}).then(() => location.reload());
         }
 
         function setTheme(themeName, fromAuto = false, ev = null) {
@@ -2582,8 +2588,10 @@
                 showToast(langData[currentLang].join_need_auth);
                 return;
             }
-            db.ref(`groups/${invite.gid}`).once('value', snap => {
-                const g = snap.val();
+            const base = `groups/${invite.gid}`;
+            const read = f => db.ref(`${base}/${f}`).once('value').then(s => s.val(), () => undefined);
+            Promise.all([read('name'), read('avatar'), read('isChannel'), read(`members/${myId}`), read('inviteToken')]).then(([name, avatar, isChannel, member, token]) => {
+                const g = name == null ? null : { name, avatar, isChannel, members: member ? { [myId]: true } : {}, inviteToken: token === undefined ? invite.token : token };
                 const cleanUrl = () => history.replaceState(history.state, '', window.location.pathname.replace(/\/join\/[^/?#]+/, '/'));
                 if(!g || g.inviteToken !== invite.token) {
                     cleanUrl();
@@ -2608,12 +2616,13 @@
                 showToast(langData[currentLang].join_denied);
                 return;
             }
-            db.ref(`groups/${gid}/members/${myId}`).set(true);
-            db.ref(`users/${myId}/chats/${gid}`).update({
-                lastMsg: group.isChannel ? 'Channel joined' : 'Group joined',
-                timestamp: firebase.database.ServerValue.TIMESTAMP,
-                unread: 0
-            });
+            db.ref().update({ [`joinTokens/${gid}/${myId}`]: token, [`groups/${gid}/members/${myId}`]: true }).then(() => {
+                db.ref(`users/${myId}/chats/${gid}`).update({
+                    lastMsg: group.isChannel ? 'Channel joined' : 'Group joined',
+                    timestamp: firebase.database.ServerValue.TIMESTAMP,
+                    unread: 0
+                });
+            }, () => showToast(langData[currentLang].join_denied));
             closeModal('join-confirm-modal');
             history.replaceState(history.state, '', window.location.pathname.replace(/\/join\/[^/?#]+/, '/'));
             showToast(langData[currentLang].join_success);
@@ -3232,61 +3241,7 @@
             area.scrollTop = beforeTop + (afterHeight - beforeHeight);
         }
 
-        function checkAuthFlow() {
-            if(isRateLimited('auth', 6, 60000)) { showToast(langData[currentLang].auth_rate_limited); return; }
-            if(document.getElementById('bot-field')?.value) return;
-            let nick = document.getElementById('nick-input').value.trim();
-            if (!/^[a-zA-Z0-9]+$/.test(nick)) {
-                document.getElementById('nick-input').animate?.([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 300 });
-                return showToast(currentLang === 'ru' ? 'Только английские буквы и цифры!' : (currentLang === 'de' ? 'Nur englische Buchstaben und Zahlen!' : 'English letters & numbers only!'));
-            }
-            myNick = '$' + nick;
-            myId = nick.toLowerCase();
-            if(localStorage.getItem('sladkiy_trusted_' + myId) === 'true') { startApp(); return; }
-            db.ref(`users/${myId}/loginCode`).once('value', s => {
-                if(s.exists() && s.val()) {
-                    correctCode = String(s.val());
-                    document.querySelectorAll('.code-digit').forEach(i => { i.value = ''; });
-                    openModal('login-code-modal');
-                    focusSecurityCodeInput();
-                } else {
-                    let newCode = Math.floor(1000 + Math.random() * 9000).toString();
-                    db.ref(`users/${myId}`).update({ loginCode: newCode });
-                    localStorage.setItem('sladkiy_trusted_' + myId, 'true');
-                    startApp();
-                }
-            });
-        }
-
-        function verifyLoginCode() {
-            const entered = Array.from(document.querySelectorAll('.code-digit')).map(i => i.value).join('');
-            if(entered === correctCode) {
-                localStorage.setItem('sladkiy_trusted_' + myId, 'true');
-                closeModal('login-code-modal');
-                startApp();
-            } else {
-                const box = document.querySelector('.code-input-container');
-                box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
-                navigator.vibrate?.([30, 40, 30]);
-                showToast(t('wrong_code'));
-                document.querySelectorAll('.code-digit').forEach(i => { i.value = ''; });
-                focusSecurityCodeInput();
-            }
-        }
-
-        function openRecovery() { closeModal('login-code-modal'); openModal('recovery-modal'); }
-        function checkRecovery() {
-            const friend = document.getElementById('recovery-input').value.trim().toLowerCase();
-            if(!friend) return;
-            db.ref(`users/${myId}/chats/${friend}`).once('value', s => {
-                if(s.exists()) {
-                    alert(`Your Code: ${correctCode}`);
-                    closeModal('recovery-modal');
-                    openModal('login-code-modal');
-                    focusSecurityCodeInput();
-                } else alert("Wrong user or no chat history.");
-            });
-        }
+        // checkAuthFlow / verifyLoginCode / openRecovery / checkRecovery live in session.js
 
         function startApp() {
             localStorage.setItem('sladkiy_session_user', myId);
@@ -3302,11 +3257,12 @@
                     .then(() => presenceRef.update({ online: true }))
                     .catch(() => {});
             });
-            Promise.all(['avatar', 'nick', 'bio', 'loginCode'].map(f => db.ref(`users/${myId}/${f}`).once('value'))).then(([av, nk, bio, code]) => {
+            Promise.all(['avatar', 'nick', 'bio'].map(f => db.ref(`users/${myId}/${f}`).once('value'))).then(([av, nk, bio]) => {
                 myAvatar = av.val() || '';
                 if(nk.val()) { myNick = nk.val(); localStorage.setItem('sladkiy_session_nick', myNick); }
                 document.getElementById('edit-bio').value = bio.val() || '';
-                document.getElementById('my-secret-code').innerText = code.val() || '----';
+                const showCode = v => { document.getElementById('my-secret-code').innerText = v || '----'; };
+                db.ref(`secrets/${myId}/code`).once('value').then(s => s.val() ? showCode(s.val()) : db.ref(`users/${myId}/loginCode`).once('value').then(l => showCode(l.val()))).catch(() => showCode(''));
                 updateProfileUI();
                 updateHeaderNick();
                 refreshAvatarSeed();
@@ -3372,6 +3328,7 @@
         }
 
         function cleanupTestGroups() {
+            return; // used to scan every group in the database; groups are now visible to their members only
             // Heavy global scan: run at most once a day per device
             const last = Number(localStorage.getItem('sladkiy_test_cleanup_at') || 0);
             if(Date.now() - last < 24 * 60 * 60 * 1000) return;
@@ -3831,22 +3788,21 @@
         function reportSelectedChat() {
             if(!selectedIdForMenu || selectedIdForMenu.startsWith('group_') || isFavoritesChat(selectedIdForMenu)) return;
             const targetId = selectedIdForMenu;
-            const reportRef = db.ref(`reports/${targetId}/${myId}`);
+            const reportRef = db.ref(`reports/${targetId}/by/${myId}`);
             reportRef.once('value', snap => {
                 if(snap.exists()) {
                     showToast(t('report_already'));
                     hideAllMenus();
                     return;
                 }
-                reportRef.set({ at: firebase.database.ServerValue.TIMESTAMP }).then(() => {
-                    return db.ref(`reports/${targetId}`).once('value');
-                }).then(s => {
-                    const count = Object.keys(s.val() || {}).length;
-                    showToast(`${t('report_sent')} (${count}/5)`);
-                    if(count >= 5) {
-                        db.ref(`users/${targetId}/blocked`).set(true);
-                    }
+                const attempt = (tries) => db.ref(`reports/${targetId}/count`).once('value').then(c => {
+                    const count = (Number(c.val()) || 0) + 1;
+                    return db.ref().update({
+                        [`reports/${targetId}/by/${myId}`]: firebase.database.ServerValue.TIMESTAMP,
+                        [`reports/${targetId}/count`]: count
+                    }).then(() => count, err => tries > 0 ? attempt(tries - 1) : Promise.reject(err));
                 });
+                attempt(2).then(count => showToast(`${t('report_sent')} (${Math.min(count, 5)}/5)`)).catch(() => {});
             });
             hideAllMenus();
         }
@@ -5281,6 +5237,14 @@
             const cache = searchCache[kind];
             if(cache.data && Date.now() - cache.at < 60000) return Promise.resolve(cache.data);
             if(cache.pending) return cache.pending;
+            if(kind === 'groups') {
+                const ids = Object.keys(chatMetaMap || {}).filter(id => id.startsWith('group_'));
+                cache.pending = Promise.all(ids.map(id => Promise.all(['name', 'avatar', 'isChannel'].map(f => db.ref(`groups/${id}/${f}`).once('value').then(s => s.val(), () => null)))
+                    .then(([name, avatar, isChannel]) => ({ id, name, avatar, isChannel, isMember: true }))))
+                    .then(out => { cache.data = out.filter(g => g.name); cache.at = Date.now(); cache.pending = null; return cache.data; })
+                    .catch(e => { cache.pending = null; throw e; });
+                return cache.pending;
+            }
             cache.pending = db.ref(kind === 'users' ? 'userIndex' : kind).once('value').then(snap => {
                 const out = [];
                 snap.forEach(c => {
@@ -5888,11 +5852,14 @@
 
         function logout() {
             if(!confirm(langData[currentLang].logout_confirm)) return;
+            let leaving = false;
             const done = () => {
+                if(leaving) return;
+                leaving = true;
                 localStorage.removeItem('sladkiy_session_user');
                 localStorage.removeItem('sladkiy_session_nick');
                 localStorage.removeItem('sladkiy_trusted_' + myId);
-                location.reload();
+                Promise.resolve(window.sgSignOut ? sgSignOut() : null).catch(() => {}).then(() => location.reload());
             };
             if(!myId || !db) return done();
             db.ref(`users/${myId}`).update({ online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP }).then(done, done);
@@ -6045,8 +6012,9 @@
             }
         });
     </script>
-    <script src="features.js?v=3.9"></script>
-    <script src="google-auth.js?v=3.9"></script>
-    <script src="invite.js?v=3.9"></script>
+    <script src="session.js?v=3.9.1"></script>
+    <script src="features.js?v=3.9.1"></script>
+    <script src="google-auth.js?v=3.9.1"></script>
+    <script src="invite.js?v=3.9.1"></script>
 </body>
 </html>
